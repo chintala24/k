@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="lo" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vaseline kik Laos - ແນະນຳໂລຊັນບຳລຸງຜິວ Vaseline kik</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Noto Sans Lao & Inter Fonts from Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Lao:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Load Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Lao"', '"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        vaseline: {
+                            navy: '#003057',
+                            blue: '#005596',
+                            lightBlue: '#EBF5FF',
+                            pink: '#FDF2F5',
+                            rose: '#E87A90',
+                            gold: '#D4AF37',
+                            cream: '#FAF8F5',
+                            green: '#E8F5E9',
+                            yellow: '#FFF9E6',
+                            purple: '#F3E8FF',
+                            cocoa: '#F5EBE0'
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -5px rgba(0, 48, 87, 0.06)',
+                        'card': '0 4px 20px -2px rgba(0, 48, 87, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Noto Sans Lao', 'Inter', sans-serif;
+            background-color: #FAF8F5;
+            color: #1E293B;
+        }
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF8F5;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #003057;
+        }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .bottle-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-vaseline-rose selection:text-white">
+
+    <!-- Toast Notification Container (Replaces alert()) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/70 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20 gap-4">
+                <!-- Brand Logo -->
+                <a href="#" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-11 h-11 rounded-2xl bg-vaseline-navy flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <span class="font-bold text-xl tracking-tighter">V</span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-extrabold text-xl tracking-tight text-vaseline-navy">Vaseline kik</span>
+                            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-vaseline-pink text-vaseline-rose border border-vaseline-rose/20">Laos</span>
+                        </div>
+                        <p class="text-xs text-slate-500 hidden sm:block">ສູນແນະນຳຜະລິດຕະພັນບຳລຸງຜິວ Vaseline kik</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center space-x-7 text-sm font-medium text-slate-600">
+                    <a href="#skin-quiz" class="hover:text-vaseline-navy transition-colors">ຄົ້ນຫາສູດທີ່ເໝາະສົມ</a>
+                    <a href="#products" class="hover:text-vaseline-navy transition-colors">ສິນຄ້າທັງໝົດ</a>
+                    <a href="#compare" class="hover:text-vaseline-navy transition-colors">ປຽບທຽບສູດ</a>
+                    <a href="#tips" class="hover:text-vaseline-navy transition-colors">ເຄັດລັບບຳລຸງຜິວ</a>
+                </nav>
+
+                <!-- Search & Cart Actions -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <!-- Search Input -->
+                    <div class="relative hidden sm:block w-48 lg:w-64">
+                        <input type="text" id="search-input" placeholder="ຄົ້ນຫາຊື່ສູດ, ບັນຫາຜິວ..." 
+                            class="w-full pl-9 pr-4 py-2 text-sm bg-slate-100/80 border border-transparent focus:border-vaseline-navy/30 focus:bg-white rounded-full outline-none transition-all">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                    </div>
+
+                    <!-- Cart / Inquiry List Button -->
+                    <button onclick="toggleCartModal()" class="relative p-3 rounded-2xl bg-vaseline-navy text-white hover:bg-vaseline-blue transition-all shadow-sm flex items-center gap-2 cursor-pointer" aria-label="ກະຕ່າສິນຄ້າ">
+                        <i class="fa-solid fa-bag-shopping text-base"></i>
+                        <span class="text-xs font-semibold hidden lg:inline">ລາຍການສົນໃຈ</span>
+                        <span id="cart-badge" class="bg-vaseline-rose text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm">0</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Search Bar -->
+            <div class="pb-3 sm:hidden">
+                <div class="relative w-full">
+                    <input type="text" id="mobile-search-input" placeholder="ຄົ້ນຫາໂລຊັນ Vaseline kik..." 
+                        class="w-full pl-9 pr-4 py-2 text-sm bg-slate-100 rounded-full outline-none focus:ring-2 focus:ring-vaseline-navy/20">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative overflow-hidden bg-gradient-to-br from-vaseline-pink via-white to-vaseline-lightBlue pt-10 pb-16 lg:py-20">
+        <!-- Decorative Background Circles -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-vaseline-rose/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-10 w-72 h-72 bg-vaseline-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                <!-- Left Text Content -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white shadow-sm border border-vaseline-rose/20 text-xs font-semibold text-vaseline-navy">
+                        <span class="w-2 h-2 rounded-full bg-vaseline-rose animate-ping"></span>
+                        <span>ຜູ້ຊ່ຽວຊານດ້ານການຟື້ນບຳລຸງຜິວຫຼາຍກວ່າ 150 ປີ</span>
+                    </div>
+                    
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-vaseline-navy leading-tight">
+                        ເຜີຍຜິວສຸຂະພາບດີ <span class="text-transparent bg-clip-text bg-gradient-to-r from-vaseline-rose to-amber-500">ກະຈ່າງໃສ & ຊຸ່ມຊື່ນ</span> ດ້ວຍໂລຊັນ Vaseline kik
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        ຄົ້ນພົບໂລຊັນບຳລຸງຜິວກາຍ Vaseline kik ທີ່ອອກແບບມາເພື່ອຕອບໂຈດທຸກສະພາບຜິວ ບໍ່ວ່າຈະເປັນຜິວແຫ້ງກ້ານ, ຜິວໝອງຄ້ຳຈາກແສງແດດ ຫຼື ຕ້ອງການຜິວฉ่ำໂກລເປັນທຳມະຊາດ.
+                    </p>
+                    
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#skin-quiz" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-vaseline-navy text-white font-semibold text-sm hover:bg-vaseline-blue shadow-lg shadow-vaseline-navy/20 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i>
+                            <span>ເລືອກສູດທີ່ເໝາະກັບຜິວທ່ານ</span>
+                        </a>
+                        <a href="#products" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white text-vaseline-navy border border-slate-200 font-semibold text-sm hover:border-vaseline-navy/40 shadow-sm transition-all flex items-center justify-center gap-2">
+                            <span>ເບິ່ງສິນຄ້າທັງໝົດ</span>
+                            <i class="fa-solid fa-arrow-down text-xs"></i>
+                        </a>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/60 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="text-xl sm:text-2xl font-extrabold text-vaseline-navy">100%</p>
+                            <p class="text-xs text-slate-500">ສິນຄ້າຂອງແທ້</p>
+                        </div>
+                        <div>
+                            <p class="text-xl sm:text-2xl font-extrabold text-vaseline-navy">6 ສູດຍອດນິຍົມ</p>
+                            <p class="text-xs text-slate-500">ຄົບທຸກບັນຫາຜິວ</p>
+                        </div>
+                        <div>
+                            <p class="text-xl sm:text-2xl font-extrabold text-vaseline-navy">24 ຊມ.</p>
+                            <p class="text-xs text-slate-500">ລັອກຄວາມຊຸ່ມຊື່ນ</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual Showcase Card -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md bg-white/80 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-soft border border-white">
+                        <div class="flex justify-between items-center mb-4">
+                            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
+                                <i class="fa-solid fa-crown text-amber-500 mr-1"></i> ຂາຍດີອັນດັບ 1
+                            </span>
+                            <span class="text-xs font-semibold text-slate-400">Gluta-Hya Series</span>
+                        </div>
+                        
+                        <!-- Custom SVG Illustration of Vaseline Lotion Bottles -->
+                        <div class="h-64 rounded-2xl bg-gradient-to-b from-pink-50 to-rose-100/70 flex items-center justify-center relative overflow-hidden p-4">
+                            <svg class="w-48 h-56 bottle-float drop-shadow-xl" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Bottle Cap / Pump -->
+                                <rect x="82" y="12" width="36" height="14" rx="4" fill="#003057"/>
+                                <path d="M90 12V6C90 4 92 2 95 2H122C125 2 127 4 127 7V9H105V12H90Z" fill="#003057"/>
+                                <!-- Bottle Neck -->
+                                <rect x="86" y="26" width="28" height="12" fill="#F8BBD0"/>
+                                <!-- Bottle Body -->
+                                <path d="M62 52C62 42 74 38 86 38H114C126 38 138 42 138 52L144 205C145 218 135 228 122 228H78C65 228 55 218 56 205L62 52Z" fill="url(#pinkBottleGrad)"/>
+                                <!-- Highlight Reflection -->
+                                <path d="M70 55C70 50 74 47 78 47H83C80 90 79 160 81 215H74C69 215 67 210 67 203L70 55Z" fill="white" fill-opacity="0.45"/>
+                                <!-- Vaseline Shield Logo -->
+                                <path d="M80 72C80 68 90 65 100 65C110 65 120 68 120 72V86C120 96 100 103 100 103C100 103 80 96 80 86V72Z" fill="#003057"/>
+                                <text x="100" y="85" text-anchor="middle" fill="white" font-size="7.5" font-weight="bold" font-family="sans-serif">Vaseline kik</text>
+                                <!-- Label Text -->
+                                <text x="100" y="122" text-anchor="middle" fill="#881337" font-size="8" font-weight="bold" font-family="sans-serif">HEALTHY BRIGHT</text>
+                                <text x="100" y="136" text-anchor="middle" fill="#003057" font-size="11" font-weight="800" font-family="sans-serif">GLUTA-HYA</text>
+                                <text x="100" y="149" text-anchor="middle" fill="#9F1239" font-size="7.5" font-weight="600" font-family="sans-serif">DEWY RADIANCE</text>
+                                <!-- Decorative Droplet -->
+                                <path d="M100 165C100 165 110 176 110 183C110 188.5 105.5 193 100 193C94.5 193 90 188.5 90 183C90 176 100 165 100 165Z" fill="#FFFFFF" fill-opacity="0.8"/>
+                                <defs>
+                                    <linearGradient id="pinkBottleGrad" x1="56" y1="38" x2="144" y2="228" gradientUnits="userSpaceOnUse">
+                                        <stop stop-color="#FCE7F3"/>
+                                        <stop offset="0.5" stop-color="#F9A8D4"/>
+                                        <stop offset="1" stop-color="#F472B6"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+
+                        <div class="mt-5 space-y-2">
+                            <h3 class="font-bold text-lg text-vaseline-navy">Vaseline kik Gluta-Hya Dewy Radiance</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed">ເຊຣັມເບີສໂລຊັນ ແຕກຕົວເປັນນ້ຳ ຊຶມໄວ ບໍ່ໜຽວເໜິະໜະ ໃຫ້ຜິວດູກະຈ່າງໃສฉ่ำໂກລພາຍໃນ 5 ວັນ.</p>
+                            <div class="pt-2 flex items-center justify-between">
+                                <span class="text-base font-extrabold text-vaseline-rose">95,000 ກີບ</span>
+                                <button onclick="openProductModal('gluta-pink')" class="text-xs font-bold text-vaseline-navy hover:underline flex items-center gap-1 cursor-pointer">
+                                    <span>ເບິ່ງລາຍລະອຽດ</span>
+                                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Skin-Type & Concern Finder Section -->
+    <section id="skin-quiz" class="py-14 bg-white border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-wider text-vaseline-rose">Personal Skin Finder</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-vaseline-navy mt-1">ເລືອກສູດທີ່ເໝາະກັບຜິວຂອງທ່ານ</h2>
+                <p class="text-sm text-slate-500 mt-2">ກົດເລືອກບັນຫາຜິວ ຫຼື ຄວາມຕ້ອງການຂອງທ່ານ ເພື່ອໃຫ້ລະບົບແນະນຳໂລຊັນ Vaseline kik ທີ່ຕອບໂຈດທີ່ສຸດ</p>
+            </div>
+
+            <!-- Interactive Concern Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4" id="concern-buttons">
+                <button onclick="filterByConcern('all')" data-concern="all" class="concern-btn active-concern p-4 rounded-2xl border-2 border-vaseline-navy bg-vaseline-navy text-white text-left transition-all cursor-pointer shadow-sm">
+                    <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-layer-group text-base"></i>
+                    </div>
+                    <h3 class="font-bold text-sm">ສະແດງທັງໝົດ</h3>
+                    <p class="text-[11px] opacity-80 mt-0.5">ໂລຊັນທັງ 6 ສູດ</p>
+                </button>
+
+                <button onclick="filterByConcern('dry')" data-concern="dry" class="concern-btn p-4 rounded-2xl border-2 border-slate-100 bg-vaseline-yellow/50 hover:border-amber-300 text-slate-800 text-left transition-all cursor-pointer">
+                    <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-droplet text-base"></i>
+                    </div>
+                    <h3 class="font-bold text-sm text-vaseline-navy">ຜິວແຫ້ງຫຼາຍ / ແຫ້ງກ້ານ</h3>
+                    <p class="text-[11px] text-slate-500 mt-0.5">ຟື້ນບຳລຸງລ້ຳລຶກ</p>
+                </button>
+
+                <button onclick="filterByConcern('dull')" data-concern="dull" class="concern-btn p-4 rounded-2xl border-2 border-slate-100 bg-vaseline-pink/60 hover:border-rose-300 text-slate-800 text-left transition-all cursor-pointer">
+                    <div class="w-9 h-9 rounded-xl bg-rose-100 text-vaseline-rose flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-sparkles text-base"></i>
+                    </div>
+                    <h3 class="font-bold text-sm text-vaseline-navy">ຜິວໝອງຄ້ຳ / ຢາກຜິວໃສ</h3>
+                    <p class="text-[11px] text-slate-500 mt-0.5">ປັບຜິວກະຈ່າງໃສฉ่ำໂກລ</p>
+                </button>
+
+                <button onclick="filterByConcern('dehydrated')" data-concern="dehydrated" class="concern-btn p-4 rounded-2xl border-2 border-slate-100 bg-vaseline-green/60 hover:border-emerald-300 text-slate-800 text-left transition-all cursor-pointer">
+                    <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-leaf text-base"></i>
+                    </div>
+                    <h3 class="font-bold text-sm text-vaseline-navy">ຜິວຂາດຄວາມຊຸ່ມຊື່ນ</h3>
+                    <p class="text-[11px] text-slate-500 mt-0.5">ເຕີມນ້ຳໃຫ້ຜິວເຢັນສົດຊື່ນ</p>
+                </button>
+
+                <button onclick="filterByConcern('sun')" data-concern="sun" class="concern-btn col-span-2 lg:col-span-1 p-4 rounded-2xl border-2 border-slate-100 bg-vaseline-lightBlue/60 hover:border-blue-300 text-slate-800 text-left transition-all cursor-pointer">
+                    <div class="w-9 h-9 rounded-xl bg-blue-100 text-vaseline-blue flex items-center justify-center mb-3">
+                        <i class="fa-solid fa-sun text-base"></i>
+                    </div>
+                    <h3 class="font-bold text-sm text-vaseline-navy">ປົກປ້ອງແສງແດດ</h3>
+                    <p class="text-[11px] text-slate-500 mt-0.5">ປ້ອງກັນ UVA & UVB</p>
+                </button>
+            </div>
+
+            <!-- Dynamic Recommendation Banner -->
+            <div id="recommendation-banner" class="hidden mt-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-vaseline-navy to-vaseline-blue text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-md">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center shrink-0">
+                        <i class="fa-solid fa-check text-amber-300"></i>
+                    </div>
+                    <div>
+                        <p class="text-xs text-blue-200 font-medium">ຜົນການແນະນຳສຳລັບທ່ານ:</p>
+                        <p id="recommendation-text" class="text-sm sm:text-base font-bold"></p>
+                    </div>
+                </div>
+                <button onclick="filterByConcern('all')" class="text-xs bg-white/15 hover:bg-white/25 px-4 py-2 rounded-xl font-semibold transition-colors cursor-pointer shrink-0">
+                    ລ້າງຕົວກອງ
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Showcase Grid -->
+    <section id="products" class="py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-vaseline-gold">Vaseline kik Collection</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-vaseline-navy mt-1">ໂລຊັນ Vaseline kik ຍອດນິຍົມ</h2>
+                </div>
+                <p id="product-count-label" class="text-sm text-slate-500 font-medium">ກຳລັງສະແດງ 6 ລາຍການ</p>
+            </div>
+
+            <!-- Products Grid Container -->
+            <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Populated dynamically via JavaScript -->
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-100">
+                <div class="w-16 h-16 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4 text-2xl">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </div>
+                <h3 class="text-lg font-bold text-vaseline-navy">ບໍ່ພົບສິນຄ້າທີ່ທ່ານຄົ້ນຫາ</h3>
+                <p class="text-sm text-slate-500 mt-1">ລອງປ່ຽນຄຳຄົ້ນຫາ ຫຼື ກົດເບິ່ງສິນຄ້າທັງໝົດ</p>
+                <button onclick="resetFilters()" class="mt-4 px-6 py-2.5 rounded-xl bg-vaseline-navy text-white text-sm font-semibold hover:bg-vaseline-blue transition-colors cursor-pointer">
+                    ສະແດງສິນຄ້າທັງໝົດ
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Formula Comparison Table Section -->
+    <section id="compare" class="py-16 bg-white border-t border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-xs font-bold uppercase tracking-wider text-vaseline-blue">Formula Comparison</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-vaseline-navy mt-1">ຕາຕະລາງປຽບທຽບແຕ່ລະສູດ</h2>
+                <p class="text-sm text-slate-500 mt-2">ປຽບທຽບຈຸດເດັ່ນ, ເນື້ອສຳຜັດ ແລະ ສະພາບຜິວທີ່ເໝາະສົມ ເພື່ອການຕັດສິນໃຈທີ່ງ່າຍຂຶ້ນ</p>
+            </div>
+
+            <div class="overflow-x-auto rounded-3xl border border-slate-200/80 shadow-soft bg-white">
+                <table class="w-full text-left border-collapse min-w-[760px]">
+                    <thead>
+                        <tr class="bg-vaseline-navy text-white text-sm">
+                            <th class="py-4 px-6 font-bold">ຊື່ສູດຜະລິດຕະພັນ</th>
+                            <th class="py-4 px-5 font-bold">ຈຸດເດັ່ນຫຼັກ</th>
+                            <th class="py-4 px-5 font-bold">ເນື້ອສຳຜັດ (Texture)</th>
+                            <th class="py-4 px-5 font-bold">ເໝາະສຳລັບສະພາບຜິວ</th>
+                            <th class="py-4 px-5 font-bold text-right">ລາຄາແນະນຳ</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-100 text-sm" id="comparison-table-body">
+                        <!-- Populated dynamically via JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skincare Tips Section -->
+    <section id="tips" class="py-16 bg-gradient-to-b from-vaseline-cream to-vaseline-pink/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-wider text-vaseline-rose">Skincare Routine</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-vaseline-navy mt-1">ເຄັດລັບການບຳລຸງຜິວໃຫ້ໄດ້ຜົນດີທີ່ສຸດ</h2>
+                <p class="text-sm text-slate-500 mt-2">3 ຂັ້ນຕອນງ່າຍໆ ໃນການທາໂລຊັນ Vaseline kik ໃຫ້ຊຶມເຂົ້າສູ່ຜິວໄດ້ຢ່າງເຕັມປະສິດທິພາບ</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Tip 1 -->
+                <div class="bg-white rounded-3xl p-7 shadow-card border border-white hover:-translate-y-1 transition-transform">
+                    <div class="w-12 h-12 rounded-2xl bg-vaseline-lightBlue text-vaseline-blue flex items-center justify-center text-xl font-bold mb-5">
+                        <i class="fa-solid fa-shower"></i>
+                    </div>
+                    <span class="text-xs font-bold text-vaseline-rose">ເຄັດລັບທີ 01</span>
+                    <h3 class="text-lg font-bold text-vaseline-navy mt-1 mb-2">ທາທັນທີຫຼັງອາບນ້ຳ 3 ນາທີ</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        ຫຼັງຈາກເຊັດຕົວພໍໝາດໆ ຮູຂຸມຂົນຈະຍັງເປີດຢູ່ ການທາໂລຊັນທັນທີຈະຊ່ວຍກັກເກັບຄວາມຊຸ່ມຊື່ນໄວ້ໃນຜິວໄດ້ດີກວ່າປົກກະຕິເຖິງ 2 ເທົ່າ.
+                    </p>
+                </div>
+
+                <!-- Tip 2 -->
+                <div class="bg-white rounded-3xl p-7 shadow-card border border-white hover:-translate-y-1 transition-transform">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl font-bold mb-5">
+                        <i class="fa-solid fa-sun"></i>
+                    </div>
+                    <span class="text-xs font-bold text-vaseline-rose">ເຄັດລັບທີ 02</span>
+                    <h3 class="text-lg font-bold text-vaseline-navy mt-1 mb-2">ແຍກສູດກາງເວັນ ແລະ ກາງຄືນ</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        ຕອນເຊົ້າຄວນໃຊ້ສູດທີ່ມີສ່ວນປະສົມປ້ອງກັນແສງແດດ (UV Protection) ສ່ວນກາງຄືນໃຫ້ເນັ້ນສູດຟື້ນບຳລຸງເຂັ້ມຂຸ້ນ ເຊັ່ນ Gluta-Hya Overnight.
+                    </p>
+                </div>
+
+                <!-- Tip 3 -->
+                <div class="bg-white rounded-3xl p-7 shadow-card border border-white hover:-translate-y-1 transition-transform">
+                    <div class="w-12 h-12 rounded-2xl bg-rose-100 text-vaseline-rose flex items-center justify-center text-xl font-bold mb-5">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </div>
+                    <span class="text-xs font-bold text-vaseline-rose">ເຄັດລັບທີ 03</span>
+                    <h3 class="text-lg font-bold text-vaseline-navy mt-1 mb-2">ເນັ້ນຈຸດທີ່ແຫ້ງກ້ານເປັນພິເສດ</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        ບໍລິເວນຂໍ້ສອກ, ຫົວເຂົ່າ ແລະ ຕາຕຸ່ມ ມັກຈະແຫ້ງ ແລະ ໝອງຄ້ຳງ່າຍ ຄວນທາໂລຊັນຊ້ຳອີກຮອບ ແລ້ວນວດເບົາໆ ໃຫ້ເນື້ອຄຣີມຊຶມເຂົ້າຜິວ.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-vaseline-navy text-white pt-14 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+                <!-- Col 1: Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-white text-vaseline-navy flex items-center justify-center font-extrabold text-xl">V</div>
+                        <span class="font-extrabold text-xl tracking-tight">Vaseline kik</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        ເວັບໄຊແນະນຳຂໍ້ມູນຜະລິດຕະພັນໂລຊັນບຳລຸງຜິວ Vaseline kik ຊ່ວຍໃຫ້ທ່ານເລືອກສູດທີ່ເໝາະສົມກັບສະພາບຜິວໄດ້ຢ່າງໝັ້ນໃຈ.
+                    </p>
+                </div>
+
+                <!-- Col 2: Quick Links -->
+                <div>
+                    <h4 class="font-bold text-sm mb-4 text-amber-300">ເມນູລັດ</h4>
+                    <ul class="space-y-2.5 text-xs text-slate-300">
+                        <li><a href="#skin-quiz" class="hover:text-white transition-colors">ແບບທົດສອບເລືອກສູດຜິວ</a></li>
+                        <li><a href="#products" class="hover:text-white transition-colors">ໂລຊັນ Vaseline kik ທັງໝົດ</a></li>
+                        <li><a href="#compare" class="hover:text-white transition-colors">ຕາຕະລາງປຽບທຽບສູດ</a></li>
+                        <li><a href="#tips" class="hover:text-white transition-colors">ເຄັດລັບການບຳລຸງຜິວ</a></li>
+                    </ul>
+                </div>
+
+                <!-- Col 3: Popular Formulas -->
+                <div>
+                    <h4 class="font-bold text-sm mb-4 text-amber-300">ສູດຍອດນິຍົມ</h4>
+                    <ul class="space-y-2.5 text-xs text-slate-300">
+                        <li><button onclick="openProductModal('uv-pink')" class="hover:text-white transition-colors cursor-pointer">Vaseline kik UV Extra Brightening</button></li>
+                        <li><button onclick="openProductModal('gluta-pink')" class="hover:text-white transition-colors cursor-pointer">Vaseline kik Gluta-Hya Dewy Radiance</button></li>
+                        <li><button onclick="openProductModal('deep-yellow')" class="hover:text-white transition-colors cursor-pointer">Vaseline kik Deep Restore</button></li>
+                        <li><button onclick="openProductModal('aloe-green')" class="hover:text-white transition-colors cursor-pointer">Vaseline kik Aloe Soothe</button></li>
+                    </ul>
+                </div>
+
+                <!-- Col 4: Contact -->
+                <div>
+                    <h4 class="font-bold text-sm mb-4 text-amber-300">ຕິດຕໍ່ສອບຖາມ & ສັ່ງຊື້</h4>
+                    <ul class="space-y-2.5 text-xs text-slate-300">
+                        <li class="flex items-start gap-2.5">
+                            <i class="fa-solid fa-location-dot text-vaseline-rose mt-0.5"></i>
+                            <span>ບ້ານຄຳແກ້ວ, ເມືອງຫີນບູນ, ແຂວງຄຳມ່ວນ</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-solid fa-phone text-amber-300 text-sm"></i>
+                            <a href="tel:02054347207" class="hover:text-white transition-colors">020 54347207 (54347207)</a>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
+                            <span>+856 20 54347207</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <i class="fa-brands fa-facebook text-blue-400 text-sm"></i>
+                            <span>Vaseline kik Laos</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400 gap-4">
+                <p>&copy; 2025 Vaseline kik Laos. ສະຫງວນລິຂະສິດ.</p>
+                <p>ບ້ານຄຳແກ້ວ, ເມືອງຫີນບູນ, ແຂວງຄຳມ່ວນ | ໂທ: 020 54347207</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Product Details Modal ("ເບິ່ງລາຍລະອຽດ") -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-100 relative animate-fadeIn">
+            <button onclick="closeProductModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors cursor-pointer z-10" aria-label="ປິດ">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="modal-content" class="p-6 sm:p-8">
+                <!-- Dynamic Modal Content -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Shopping Cart / Inquiry Modal -->
+    <div id="cart-modal" class="fixed inset-0 z-50 hidden justify-end bg-slate-900/60 backdrop-blur-sm">
+        <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+            <!-- Cart Header -->
+            <div class="p-6 border-b border-slate-100 flex items-center justify-between bg-vaseline-navy text-white">
+                <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-bag-shopping text-amber-300"></i>
+                    <h3 class="font-bold text-lg">ລາຍການສິນຄ້າທີ່ສົນໃຈ</h3>
+                </div>
+                <button onclick="toggleCartModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <!-- Cart Items List -->
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Cart Footer & Order Summary -->
+            <div id="cart-footer" class="p-6 border-t border-slate-100 bg-slate-50 space-y-4">
+                <div class="flex justify-between items-center">
+                    <span class="text-sm text-slate-600 font-medium">ລວມມູນຄ່າທັງໝົດ:</span>
+                    <span id="cart-total-price" class="text-xl font-extrabold text-vaseline-navy">0 ກີບ</span>
+                </div>
+                
+                <div class="space-y-2">
+                    <input type="text" id="customer-name" placeholder="ຊື່ ແລະ ເບີໂທ/WhatsApp ຂອງທ່ານ..." class="w-full px-4 py-2.5 text-sm bg-white border border-slate-200 rounded-xl outline-none focus:border-vaseline-navy">
+                </div>
+
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button onclick="copyOrderSummary()" class="py-3 px-4 rounded-xl border border-vaseline-navy text-vaseline-navy font-semibold text-xs hover:bg-vaseline-navy/5 transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+                        <i class="fa-regular fa-copy"></i>
+                        <span>ກັອບປີ້ລາຍການ</span>
+                    </button>
+                    <button onclick="submitOrderInquiry()" class="py-3 px-4 rounded-xl bg-vaseline-navy text-white font-semibold text-xs hover:bg-vaseline-blue transition-colors flex items-center justify-center gap-1.5 shadow-md cursor-pointer">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>ຢືນຢັນສັ່ງຊື້</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        // Product Database (6 Popular Vaseline kik Body Lotions in Lao)
+        const products = [
+            {
+                id: 'uv-pink',
+                name: 'Vaseline kik Healthy Bright UV Extra Brightening',
+                laoTitle: 'ສູດສີບົວ - ຜິວກະຈ່າງໃສ & ປົກປ້ອງແສງແດດ',
+                shortDesc: 'ໂລຊັນບຳລຸງຜິວກາຍ Vaseline kik ເພື່ອຜິວດູກະຈ່າງໃສຂຶ້ນ ພ້ອມປົກປ້ອງຜິວຈາກແສງແດດ UVA/UVB.',
+                fullDesc: 'ຟື້ນບຳລຸງຜິວໝອງຄ້ຳໃຫ້ກັບມາດູກະຈ່າງໃສສະໝ່ຳສະເໝີດ້ວຍ ວິຕາມິນ B3 ເຂັ້ມຂຸ້ນ 10 ເທົ່າ ຜະສານ Micro-droplets ຂອງວາສະລີນເຈລລີ່ ຊ່ວຍລັອກຄວາມຊຸ່ມຊື່ນລ້ຳລຶກ ແລະ ມີ Triple Sunscreens ປົກປ້ອງຜິວຈາກແສງແດດ.',
+                ingredients: ['Active Niacinamide (ວິຕາມິນ B3)', 'Triple Sunscreens (UVA/UVB)', 'Vaseline Jelly Micro-droplets'],
+                benefits: ['ຜິວດູກະຈ່າງໃສຂຶ້ນພາຍໃນ 2 ອາທິດ', 'ປົກປ້ອງຜິວຈາກລັງສີ UV ໃນຊີວິດປະຈຳວັນ', 'ເນື້ອໂລຊັນຊຶມໄວ ບໍ່ໜຽວເໜິະໜະ'],
+                texture: 'ໂລຊັນເນື້ອບາງເບົາ ຊຶມໄວ',
+                bestFor: 'ຜິວໝອງຄ້ຳ, ຜິວສີບໍ່ສະໝ່ຳສະເໝີ, ຜູ້ທີ່ອອກແດດເປັນປະຈຳ',
+                concerns: ['dull', 'sun'],
+                price: 78000,
+                size: '350 ml',
+                rating: 4.9,
+                reviews: 328,
+                badge: 'ຍອດນິຍົມຕະຫຼອດການ',
+                theme: {
+                    bg: 'from-pink-50 to-rose-100/80',
+                    bottlePrimary: '#F9A8D4',
+                    bottleSecondary: '#F472B6',
+                    cap: '#003057',
+                    accentText: 'text-rose-600',
+                    badgeBg: 'bg-rose-100 text-rose-700'
+                }
+            },
+            {
+                id: 'deep-yellow',
+                name: 'Vaseline kik Intensive Care Deep Restore',
+                laoTitle: 'ສູດສີເຫຼືອງ - ຟື້ນບຳລຸງຜິວແຫ້ງກ້ານລ້ຳລຶກ',
+                shortDesc: 'ເຕີມຄວາມຊຸ່ມຊື່ນຢ່າງລ້ຳລຶກໃຫ້ຜິວແຫ້ງກ້ານ ກັບມານຽນນຸ່ມຊຸ່ມຊື່ນຍາວນານ 24 ຊົ່ວໂມງ.',
+                fullDesc: 'ສູດຄລາສສິກທີ່ອຸດົມໄປດ້ວຍສານສະກັດຈາກເຂົ້າໂອດບໍລິສຸດ (Pure Oat Extract) ແລະ Stratys-3 ທີ່ຊ່ວຍສົ່ງຜ່ານຄວາມຊຸ່ມຊື່ນເຂົ້າສູ່ຊັ້ນຜິວຢ່າງລ້ຳລຶກ ແກ້ໄຂບັນຫາຜິວແຫ້ງແຕກ ເປັນຂຸຍ ໃຫ້ກັບມານຸ່ມນວນ.',
+                ingredients: ['Pure Oat Extract (ສານສະກັດເຂົ້າໂອດ)', 'Vaseline Jelly', 'Multi-Layer Moisture Complex'],
+                benefits: ['ຟື້ນບຳລຸງຜິວແຫ້ງກ້ານໃຫ້ນຸ່ມຊຸ່ມຊື່ນທັນທີ', 'ກັກເກັບຄວາມຊຸ່ມຊື່ນໄດ້ຍາວນານ 24 ຊມ.', 'ເໝາະສຳລັບຜູ້ທີ່ຢູ່ໃນຫ້ອງແອເປັນປະຈຳ'],
+                texture: 'ໂລຊັນເນື້ອເຂັ້ມຂຸ້ນ ນຸ່ມນວນ',
+                bestFor: 'ຜິວແຫ້ງຫຼາຍ, ຜິວແຫ້ງກ້ານ, ຜິວຂາດນ້ຳ',
+                concerns: ['dry', 'dehydrated'],
+                price: 75000,
+                size: '350 ml',
+                rating: 4.8,
+                reviews: 245,
+                badge: 'ແນະນຳສຳລັບຜິວແຫ້ງ',
+                theme: {
+                    bg: 'from-amber-50 to-yellow-100/80',
+                    bottlePrimary: '#FDE68A',
+                    bottleSecondary: '#F59E0B',
+                    cap: '#003057',
+                    accentText: 'text-amber-700',
+                    badgeBg: 'bg-amber-100 text-amber-800'
+                }
+            },
+            {
+                id: 'aloe-green',
+                name: 'Vaseline kik Intensive Care Aloe Soothe',
+                laoTitle: 'ສູດສີຂຽວ - ວ່ານຫາງຈระເຂ້ ໃຫ້ຄວາມສົດຊື່ນ',
+                shortDesc: 'ປອບປະໂລມຜິວດ້ວຍວ່ານຫາງຈระເຂ້ບໍລິສຸດ 100% ເຢັນສະບາຍຜິວ ບໍ່ໜຽວເໜິະໜະ.',
+                fullDesc: 'ໂລຊັນບຳລຸງຜິວສູດວ່ານຫາງຈระເຂ້ບໍລິສຸດ ຊ່ວຍປອບປະໂລມຜິວທີ່ແຫ້ງກ້ານ ຫຼື ຜິວທີ່ຜ່ານການຖືກແສງແດດ ໃຫ້ກັບມາສົດຊື່ນ ຊຸ່ມຊື່ນ ແລະ ເຢັນສະບາຍຜິວ ພ້ອມກິ່ນຫອມອ່ອນໆ ແບບທຳມະຊາດ.',
+                ingredients: ['100% Pure Aloe Vera Extract', 'Vaseline Jelly Micro-droplets', 'Glycerin'],
+                benefits: ['ປອບປະໂລມຜິວທີ່ໄໝ້ແດດ ຫຼື ລະຄາຍເຄືອງ', 'ເຕີມນ້ຳໃຫ້ຜິວສົດຊື່ນທັນທີທີ່ທາ', 'ເນື້ອບາງເບົາທີ່ສຸດ ສະບາຍຜິວໃນອາກາດຮ້ອນ'],
+                texture: 'ໂລຊັນເຈລບາງເບົາ ເຢັນສົດຊື່ນ',
+                bestFor: 'ຜິວຂາດຄວາມຊຸ່ມຊື່ນ, ຜິວຫຼັງອອກແດດ, ຜິວທຳມະດາ-ຜິວມັນ',
+                concerns: ['dehydrated', 'sun'],
+                price: 75000,
+                size: '350 ml',
+                rating: 4.8,
+                reviews: 198,
+                badge: 'ສົດຊື່ນສະບາຍຜິວ',
+                theme: {
+                    bg: 'from-emerald-50 to-green-100/80',
+                    bottlePrimary: '#A7F3D0',
+                    bottleSecondary: '#10B981',
+                    cap: '#003057',
+                    accentText: 'text-emerald-700',
+                    badgeBg: 'bg-emerald-100 text-emerald-800'
+                }
+            },
+            {
+                id: 'gluta-pink',
+                name: 'Vaseline kik Gluta-Hya Dewy Radiance',
+                laoTitle: 'ສູດກລູຕ້າໄຮຢາ ສີບົວ - ຜິວฉ่ำໂກລ ກະຈ່າງໃສ',
+                shortDesc: 'ເຊຣັມເບີສໂລຊັນ ປະສິດທິພາບເໜືອກວ່າວິຕາມິນຊີ 10 ເທົ່າ ເພື່ອຜິວฉ่ำໂກລເປັນປະກາຍ.',
+                fullDesc: 'ນະວັດຕະກຳເຊຣັມເບີສໂລຊັນທີ່ແຕກຕົວເປັນນ້ຳທັນທີທີ່ສຳຜັດຜິວ ຜະສານ ກລູຕ້າໂກລ (GlutaGlow) ແລະ ໄຮຢາລູຣອນ (Hyaluron) 10X ຊ່ວຍໃຫ້ຜິວດູກະຈ່າງໃສฉ่ำໂກລ ຊຸ່ມຊື່ນອີ່ມນ້ຳ.',
+                ingredients: ['GlutaGlow Technology (10X ກວ່າວິຕາມິນ C)', '10X Hyaluron', '10X Active Niacinamide'],
+                benefits: ['ປັບຜິວໃຫ້ດູກະຈ່າງໃສฉ่ำໂກລພາຍໃນ 5 ວັນ', 'ແຕກຕົວເປັນນ້ຳ ຊຶມເລິກທັນທີ ບໍ່ໜຽວເລີຍ', 'ເຕີມນ້ຳໃຫ້ຜິວອີ່ມຟູ ເບິ່ງສຸຂະພາບດີ'],
+                texture: 'ເຊຣັມເບີສ ແຕກຕົວເປັນນ້ຳ',
+                bestFor: 'ຜິວໝອງຄ້ຳ, ຜິວຂາດນ້ຳ, ຜູ້ທີ່ຕ້ອງການຜິວฉ่ำໂກລ',
+                concerns: ['dull', 'dehydrated'],
+                price: 95000,
+                size: '300 ml',
+                rating: 5.0,
+                reviews: 412,
+                badge: 'ຂາຍດີອັນດັບ 1',
+                theme: {
+                    bg: 'from-rose-50 to-pink-200/70',
+                    bottlePrimary: '#F472B6',
+                    bottleSecondary: '#DB2777',
+                    cap: '#D4AF37',
+                    accentText: 'text-pink-700',
+                    badgeBg: 'bg-pink-100 text-pink-800'
+                }
+            },
+            {
+                id: 'gluta-overnight',
+                name: 'Vaseline kik Gluta-Hya Overnight Radiance Repair',
+                laoTitle: 'ສູດກລູຕ້າໄຮຢາ ສີຟ້າ/ມ່ວງ - ຟື້ນບຳລຸງກາງຄືນ',
+                shortDesc: 'ຟື້ນບຳລຸງຜິວເຂັ້ມຂຸ້ນຂ້າມຄືນ ທຽບເທົ່າມາສ໌ກໜ້າ 10 ແຜ່ນ ຕື່ນມາພ້ອມຜິວອີ່ມຟູ.',
+                fullDesc: 'ສູດສະເພາະສຳລັບການບຳລຸງຍາມກາງຄືນ ດ້ວຍ Amino Peptide Complex ຜະສານກັບ GlutaGlow ແລະ Hyaluron ຊ່ວຍຟື້ນຟູຜິວທີ່ອ່ອນລ້າ ແລະ ແຫ້ງເສຍໃນຂະນະທີ່ນອນຫຼັບ ໃຫ້ຕື່ນມາພ້ອມຜິວນຸ່ມຟູ ກະຈ່າງໃສ.',
+                ingredients: ['Amino Peptide Complex', 'GlutaGlow Technology', '10X Hyaluron'],
+                benefits: ['ຟື້ນບຳລຸງຜິວເຂັ້ມຂຸ້ນໃນຂະນະນອນຫຼັບ', 'ເສີມເກາະປ້ອງກັນຄວາມຊຸ່ມຊື່ນໃຫ້ຜິວ', 'ຕື່ນມາພ້ອມຜິວນຸ່ມເດັ້ງ ອີ່ມນ້ຳ ກະຈ່າງໃສ'],
+                texture: 'ເຊຣັມເບີສເຂັ້ມຂຸ້ນ ຊຶມໄວ',
+                bestFor: 'ຜິວອ່ອນລ້າ, ຜິວແຫ້ງຂາດການບຳລຸງ, ໃຊ້ກ່ອນນອນ',
+                concerns: ['dry', 'dull', 'dehydrated'],
+                price: 98000,
+                size: '300 ml',
+                rating: 4.9,
+                reviews: 289,
+                badge: 'ສູດບຳລຸງກາງຄືນ',
+                theme: {
+                    bg: 'from-indigo-50 to-purple-100/80',
+                    bottlePrimary: '#A5B4FC',
+                    bottleSecondary: '#6366F1',
+                    cap: '#D4AF37',
+                    accentText: 'text-indigo-700',
+                    badgeBg: 'bg-indigo-100 text-indigo-800'
+                }
+            },
+            {
+                id: 'cocoa-radiant',
+                name: 'Vaseline kik Intensive Care Cocoa Radiant',
+                laoTitle: 'ສູດໂກໂກ້ - ຜິວນຽນນຸ່ມຊຸ່ມຊື່ນ ເປັ່ງປະກາຍ',
+                shortDesc: 'ອຸດົມດ້ວຍໂກໂກ້ບັດເຕີ້ບໍລິສຸດ 100% ມອບຜິວນຽນນຸ່ມ ຊຸ່ມຊື່ນ ພ້ອມກິ່ນຫອມລະມຸນ.',
+                fullDesc: 'ໂລຊັນບຳລຸງຜິວທີ່ຜະສານຄຸນຄ່າຈາກ Pure Cocoa Butter ແລະ Vaseline Jelly ຊ່ວຍຟື້ນບຳລຸງຜິວທີ່ແຫ້ງກ້ານ ແລະ ໝອງຄ້ຳໃຫ້ກັບມານຽນນຸ່ມ ເປັ່ງປະກາຍສຸຂະພາບດີ ພ້ອມກິ່ນຫອມຫວານລະມຸນຂອງໂກໂກ້.',
+                ingredients: ['100% Pure Cocoa Butter', 'Shea Butter', 'Vaseline Jelly Micro-droplets'],
+                benefits: ['ເພີ່ມຄວາມນຽນນຸ່ມ ແລະ ຄວາມເງົາງາມໃຫ້ຜິວ', 'ຟື້ນຟູຜິວແຫ້ງແຕກໃຫ້ກັບມາຊຸ່ມຊື່ນ', 'ກິ່ນຫອມໂກໂກ້ອົບອຸ່ນ ຕິດຜິວຍາວນານ'],
+                texture: 'ໂລຊັນເນື້ອຄຣີມນຸ່ມ ຫອມລະມຸນ',
+                bestFor: 'ຜິວແຫ້ງຫຼາຍ, ຜິວຂາດຄວາມເງົາງາມ, ຜູ້ທີ່ມັກກິ່ນຫອມຫວານ',
+                concerns: ['dry', 'dull'],
+                price: 82000,
+                size: '350 ml',
+                rating: 4.8,
+                reviews: 176,
+                badge: 'ກິ່ນຫອມລະມຸນ',
+                theme: {
+                    bg: 'from-orange-50 to-amber-100/70',
+                    bottlePrimary: '#D6A87C',
+                    bottleSecondary: '#9C6644',
+                    cap: '#4A2C18',
+                    accentText: 'text-amber-900',
+                    badgeBg: 'bg-orange-100 text-amber-900'
+                }
+            }
+        ];
+
+        // State Management
+        let cart = [];
+        let currentConcern = 'all';
+        let currentSearch = '';
+
+        // Format Currency in Lao Kip (LAK)
+        function formatLAK(amount) {
+            return amount.toLocaleString('en-US') + ' ກີບ';
+        }
+
+        // Generate Dynamic SVG Bottle Graphic for each product
+        function generateBottleSVG(product, sizeClass = "w-32 h-40") {
+            const { bottlePrimary, bottleSecondary, cap } = product.theme;
+            const gradId = `grad-${product.id}`;
+            return `
+                <svg class="${sizeClass} drop-shadow-md transition-transform duration-300 group-hover:scale-105" viewBox="0 0 160 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="65" y="10" width="30" height="12" rx="3" fill="${cap}"/>
+                    <path d="M72 10V5C72 3.5 73.5 2 76 2H98C100.5 2 102 3.5 102 6V8H84V10H72Z" fill="${cap}"/>
+                    <rect x="68" y="22" width="24" height="10" fill="${bottlePrimary}"/>
+                    <path d="M48 44C48 36 58 32 68 32H92C102 32 112 36 112 44L117 178C118 189 110 198 99 198H61C50 198 42 189 43 178L48 44Z" fill="url(#${gradId})"/>
+                    <path d="M55 47C55 43 58 40 62 40H66C63 78 62 138 64 186H58C54 186 52 182 52 176L55 47Z" fill="white" fill-opacity="0.4"/>
+                    <path d="M63 62C63 59 71 56 80 56C89 56 97 59 97 62V74C97 82 80 88 80 88C80 88 63 82 63 74V62Z" fill="#003057"/>
+                    <text x="80" y="74" text-anchor="middle" fill="white" font-size="6.2" font-weight="bold" font-family="sans-serif">Vaseline kik</text>
+                    <rect x="56" y="100" width="48" height="3" rx="1.5" fill="white" fill-opacity="0.6"/>
+                    <rect x="62" y="108" width="36" height="3" rx="1.5" fill="white" fill-opacity="0.4"/>
+                    <circle cx="80" cy="145" r="14" fill="white" fill-opacity="0.25"/>
+                    <defs>
+                        <linearGradient id="${gradId}" x1="43" y1="32" x2="117" y2="198" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="${bottlePrimary}"/>
+                            <stop offset="1" stop-color="${bottleSecondary}"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            `;
+        }
+
+        // Render Product Cards
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const emptyState = document.getElementById('empty-state');
+            const countLabel = document.getElementById('product-count-label');
+
+            const filtered = products.filter(p => {
+                const matchesConcern = currentConcern === 'all' || p.concerns.includes(currentConcern);
+                const searchLower = currentSearch.toLowerCase().trim();
+                const matchesSearch = !searchLower || 
+                    p.name.toLowerCase().includes(searchLower) ||
+                    p.laoTitle.toLowerCase().includes(searchLower) ||
+                    p.shortDesc.toLowerCase().includes(searchLower) ||
+                    p.bestFor.toLowerCase().includes(searchLower);
+                return matchesConcern && matchesSearch;
+            });
+
+            countLabel.textContent = `ກຳລັງສະແດງ ${filtered.length} ລາຍການ`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(product => `
+                <div class="group bg-white rounded-3xl border border-slate-100 shadow-card hover:shadow-soft transition-all duration-300 flex flex-col overflow-hidden">
+                    <!-- Product Visual Header -->
+                    <div class="relative h-56 bg-gradient-to-br ${product.theme.bg} p-5 flex items-center justify-center overflow-hidden">
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[11px] font-bold ${product.theme.badgeBg} shadow-xs">
+                            ${product.badge}
+                        </span>
+                        <span class="absolute top-4 right-4 px-2.5 py-1 rounded-full bg-white/90 text-slate-700 text-[11px] font-semibold shadow-xs">
+                            ${product.size}
+                        </span>
+                        ${generateBottleSVG(product)}
+                    </div>
+
+                    <!-- Product Info Body -->
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="text-xs font-bold ${product.theme.accentText}">${product.laoTitle}</span>
+                            <div class="flex items-center gap-1 text-xs font-bold text-amber-500 shrink-0">
+                                <i class="fa-solid fa-star"></i>
+                                <span class="text-slate-700">${product.rating}</span>
+                                <span class="text-slate-400 font-normal">(${product.reviews})</span>
+                            </div>
+                        </div>
+
+                        <h3 class="font-extrabold text-lg text-vaseline-navy leading-snug mb-2">
+                            ${product.name}
+                        </h3>
+
+                        <p class="text-xs text-slate-600 leading-relaxed mb-4 flex-1">
+                            ${product.shortDesc}
+                        </p>
+
+                        <!-- Key Ingredients Pills -->
+                        <div class="flex flex-wrap gap-1.5 mb-5">
+                            ${product.ingredients.slice(0, 2).map(ing => `
+                                <span class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-medium">
+                                    ${ing}
+                                </span>
+                            `).join('')}
+                        </div>
+
+                        <!-- Price & Action Buttons -->
+                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                            <div>
+                                <p class="text-[11px] text-slate-400">ລາຄາແນະນຳ</p>
+                                <p class="text-lg font-extrabold text-vaseline-navy">${formatLAK(product.price)}</p>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button onclick="openProductModal('${product.id}')" class="px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-vaseline-navy text-vaseline-navy text-xs font-bold transition-colors cursor-pointer">
+                                    ເບິ່ງລາຍລະອຽດ
+                                </button>
+                                <button onclick="addToCart('${product.id}')" class="px-3.5 py-2.5 rounded-xl bg-vaseline-navy hover:bg-vaseline-blue text-white text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 cursor-pointer">
+                                    <i class="fa-solid fa-cart-plus"></i>
+                                    <span>ສົນໃຈສັ່ງຊື້</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Comparison Table
+        function renderComparisonTable() {
+            const tbody = document.getElementById('comparison-table-body');
+            tbody.innerHTML = products.map((p, index) => `
+                <tr class="${index % 2 === 0 ? 'bg-white' : 'bg-slate-50/60'} hover:bg-vaseline-lightBlue/40 transition-colors">
+                    <td class="py-4 px-6">
+                        <div class="font-bold text-vaseline-navy">${p.name}</div>
+                        <div class="text-xs ${p.theme.accentText} font-medium mt-0.5">${p.laoTitle}</div>
+                    </td>
+                    <td class="py-4 px-5 text-slate-700 text-xs leading-relaxed">${p.benefits[0]}</td>
+                    <td class="py-4 px-5">
+                        <span class="inline-block px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">
+                            ${p.texture}
+                        </span>
+                    </td>
+                    <td class="py-4 px-5 text-slate-600 text-xs">${p.bestFor}</td>
+                    <td class="py-4 px-5 text-right">
+                        <div class="font-extrabold text-vaseline-navy">${formatLAK(p.price)}</div>
+                        <button onclick="addToCart('${p.id}')" class="mt-1 text-[11px] font-bold text-vaseline-rose hover:underline cursor-pointer">
+                            + ເພີ່ມໃສ່ລາຍການ
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        // Skin Concern Filter Handler
+        function filterByConcern(concern) {
+            currentConcern = concern;
+            
+            // Update button active states
+            document.querySelectorAll('.concern-btn').forEach(btn => {
+                if (btn.dataset.concern === concern) {
+                    btn.classList.add('border-vaseline-navy', 'bg-vaseline-navy', 'text-white', 'shadow-sm');
+                    btn.classList.remove('border-slate-100', 'text-slate-800');
+                    btn.querySelectorAll('h3, p').forEach(el => el.classList.add('text-white'));
+                } else {
+                    btn.classList.remove('border-vaseline-navy', 'bg-vaseline-navy', 'text-white', 'shadow-sm');
+                    btn.classList.add('border-slate-100', 'text-slate-800');
+                    const h3 = btn.querySelector('h3');
+                    const p = btn.querySelector('p');
+                    if (h3) { h3.classList.remove('text-white'); h3.classList.add('text-vaseline-navy'); }
+                    if (p) { p.classList.remove('text-white'); p.classList.add('text-slate-500'); }
+                }
+            });
+
+            // Show recommendation banner if specific concern is chosen
+            const banner = document.getElementById('recommendation-banner');
+            const recText = document.getElementById('recommendation-text');
+            const messages = {
+                'dry': 'ສຳລັບຜິວແຫ້ງຫຼາຍ: ແນະນຳສູດ Deep Restore (ສີເຫຼືອງ), Cocoa Radiant (ໂກໂກ້) ແລະ Gluta-Hya Overnight',
+                'dull': 'ສຳລັບຜິວໝອງຄ້ຳ: ແນະນຳສູດ Gluta-Hya Dewy Radiance (ສີບົວ) ແລະ UV Extra Brightening',
+                'dehydrated': 'ສຳລັບຜິວຂາດຄວາມຊຸ່ມຊື່ນ: ແນະນຳສູດ Aloe Soothe (ວ່ານຫາງຈระເຂ້) ແລະ Gluta-Hya Series',
+                'sun': 'ສຳລັບການປົກປ້ອງແສງແດດ: ແນະນຳສູດ UV Extra Brightening (ມີ Triple Sunscreens) ແລະ Aloe Soothe'
+            };
+
+            if (concern === 'all') {
+                banner.classList.add('hidden');
+            } else {
+                recText.textContent = messages[concern];
+                banner.classList.remove('hidden');
+            }
+
+            renderProducts();
+        }
+
+        // Reset Filters
+        function resetFilters() {
+            currentSearch = '';
+            document.getElementById('search-input').value = '';
+            document.getElementById('mobile-search-input').value = '';
+            filterByConcern('all');
+        }
+
+        // Product Details Modal Functions
+        function openProductModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const modal = document.getElementById('product-modal');
+            const content = document.getElementById('modal-content');
+
+            content.innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+                    <div class="sm:col-span-5 h-64 rounded-2xl bg-gradient-to-br ${product.theme.bg} flex flex-col items-center justify-center p-4">
+                        ${generateBottleSVG(product, "w-36 h-44")}
+                        <span class="mt-2 text-xs font-bold text-slate-600">ຂະໜາດ ${product.size}</span>
+                    </div>
+                    <div class="sm:col-span-7 space-y-4">
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold ${product.theme.badgeBg}">
+                            ${product.laoTitle}
+                        </span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-vaseline-navy leading-tight">
+                            ${product.name}
+                        </h3>
+                        <div class="flex items-center gap-3 text-sm">
+                            <span class="font-extrabold text-xl text-vaseline-rose">${formatLAK(product.price)}</span>
+                            <span class="text-slate-300">|</span>
+                            <span class="text-amber-500 font-bold"><i class="fa-solid fa-star"></i> ${product.rating} (${product.reviews} ຣີວິວ)</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                            ${product.fullDesc}
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-6 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div class="bg-slate-50 p-4 rounded-2xl">
+                        <h4 class="font-bold text-xs uppercase tracking-wider text-vaseline-navy mb-2.5">
+                            <i class="fa-solid fa-flask text-vaseline-blue mr-1.5"></i> ສ່ວນປະສົມສຳຄັນ
+                        </h4>
+                        <ul class="space-y-1.5 text-xs text-slate-700">
+                            ${product.ingredients.map(i => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-vaseline-blue"></span>${i}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="bg-vaseline-pink/50 p-4 rounded-2xl">
+                        <h4 class="font-bold text-xs uppercase tracking-wider text-vaseline-navy mb-2.5">
+                            <i class="fa-solid fa-circle-check text-vaseline-rose mr-1.5"></i> ຄຸນປະໂຫຍດຫຼັກ
+                        </h4>
+                        <ul class="space-y-1.5 text-xs text-slate-700">
+                            ${product.benefits.map(b => `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-vaseline-rose mt-0.5"></i><span>${b}</span></li>`).join('')}
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-100">
+                    <div class="text-xs text-slate-500">
+                        <span class="font-bold text-slate-700">ເໝາະສຳລັບ:</span> ${product.bestFor}
+                    </div>
+                    <button onclick="addToCart('${product.id}'); closeProductModal();" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-vaseline-navy hover:bg-vaseline-blue text-white font-bold text-sm transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer shrink-0">
+                        <i class="fa-solid fa-cart-plus"></i>
+                        <span>ເພີ່ມໃສ່ລາຍການສົນໃຈ</span>
+                    </button>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Shopping Cart / Inquiry Logic
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingItem = cart.find(item => item.id === productId);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`ເພີ່ມ "${product.name}" ລົງໃນລາຍການແລ້ວ!`);
+        }
+
+        function updateCartQty(productId, delta) {
+            const itemIndex = cart.findIndex(item => item.id === productId);
+            if (itemIndex === -1) return;
+
+            cart[itemIndex].qty += delta;
+            if (cart[itemIndex].qty <= 0) {
+                cart.splice(itemIndex, 1);
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById('cart-badge');
+            const container = document.getElementById('cart-items-container');
+            const totalPriceEl = document.getElementById('cart-total-price');
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.textContent = totalQty;
+            totalPriceEl.textContent = formatLAK(totalAmount);
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-12 space-y-3">
+                        <div class="w-16 h-16 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto text-2xl">
+                            <i class="fa-solid fa-basket-shopping"></i>
+                        </div>
+                        <p class="font-bold text-slate-700">ຍັງບໍ່ມີສິນຄ້າໃນລາຍການ</p>
+                        <p class="text-xs text-slate-400">ກົດປຸ່ມ "ສົນໃຈສັ່ງຊື້" ທີ່ສິນຄ້າທີ່ທ່ານຕ້ອງການ</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                    <div class="w-14 h-16 rounded-xl bg-gradient-to-br ${item.theme.bg} flex items-center justify-center shrink-0">
+                        ${generateBottleSVG(item, "w-10 h-12")}
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-bold text-xs text-vaseline-navy truncate">${item.name}</h4>
+                        <p class="text-[11px] text-slate-500 truncate">${item.laoTitle}</p>
+                        <p class="text-xs font-extrabold text-vaseline-rose mt-1">${formatLAK(item.price * item.qty)}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl p-1">
+                        <button onclick="updateCartQty('${item.id}', -1)" class="w-6 h-6 rounded-lg hover:bg-slate-100 text-slate-600 text-xs font-bold cursor-pointer">-</button>
+                        <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
+                        <button onclick="updateCartQty('${item.id}', 1)" class="w-6 h-6 rounded-lg hover:bg-slate-100 text-slate-600 text-xs font-bold cursor-pointer">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleCartModal() {
+            const modal = document.getElementById('cart-modal');
+            if (modal.classList.contains('hidden')) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                updateCartUI();
+            } else {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+        }
+
+        function getOrderText() {
+            if (cart.length === 0) return '';
+            const customer = document.getElementById('customer-name').value.trim() || 'ລູກຄ້າທົ່ວໄປ';
+            const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            
+            let text = `ສະບາຍດີ ຮ້ານ Vaseline kik (ບ້ານຄຳແກ້ວ, ເມືອງຫີນບູນ, ແຂວງຄຳມ່ວນ - ໂທ: 020 54347207)\n`;
+            text += `ສົນໃຈສັ່ງຊື້ໂລຊັນ Vaseline kik:\n`;
+            text += `ຜູ້ສັ່ງຊື້: ${customer}\n`;
+            text += `------------------------\n`;
+            cart.forEach((item, idx) => {
+                text += `${idx + 1}. ${item.name} (${item.size}) x ${item.qty} = ${formatLAK(item.price * item.qty)}\n`;
+            });
+            text += `------------------------\n`;
+            text += `ລວມທັງໝົດ: ${formatLAK(totalAmount)}`;
+            return text;
+        }
+
+        // Copy Order to Clipboard (Uses execCommand for iFrame compatibility)
+        function copyOrderSummary() {
+            if (cart.length === 0) {
+                showToast('ກະລຸນາເລືອກສິນຄ້າກ່ອນກັອບປີ້ລາຍການ', 'warning');
+                return;
+            }
+            const text = getOrderText();
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('ກັອບປີ້ລາຍການສັ່ງຊື້ສຳເລັດ! ສາມາດສົ່ງໃຫ້ຮ້ານໄດ້ເລີຍ');
+            } catch (err) {
+                showToast('ບໍ່ສາມາດກັອບປີ້ໄດ້', 'warning');
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function submitOrderInquiry() {
+            if (cart.length === 0) {
+                showToast('ກະລຸນາເລືອກສິນຄ້າຢ່າງໜ້ອຍ 1 ລາຍການ', 'warning');
+                return;
+            }
+            const customer = document.getElementById('customer-name').value.trim();
+            if (!customer) {
+                showToast('ກະລຸນາປ້ອນຊື່ ແລະ ເບີໂທຕິດຕໍ່ຂອງທ່ານ', 'warning');
+                document.getElementById('customer-name').focus();
+                return;
+            }
+            
+            showToast(`ຂອບໃຈທ່ານ ${customer}! ທາງຮ້ານ Vaseline kik (ໂທ 020 54347207) ໄດ້ຮັບລາຍການສັ່ງຊື້ແລ້ວ.`);
+            cart = [];
+            document.getElementById('customer-name').value = '';
+            updateCartUI();
+            toggleCartModal();
+        }
+
+        // Custom Toast Notification System
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgColor = type === 'success' ? 'bg-vaseline-navy' : 'bg-amber-600';
+            const icon = type === 'success' ? 'fa-circle-check text-emerald-400' : 'fa-circle-exclamation text-white';
+
+            toast.className = `${bgColor} text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs sm:text-sm font-medium transform transition-all duration-300 translate-y-4 opacity-0 pointer-events-auto max-w-sm`;
+            toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
+
+            container.appendChild(toast);
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // Event Listeners for Search Inputs & Modal Backdrop Clicks
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            document.getElementById('mobile-search-input').value = currentSearch;
+            renderProducts();
+        });
+
+        document.getElementById('mobile-search-input').addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            document.getElementById('search-input').value = currentSearch;
+            renderProducts();
+        });
+
+        document.getElementById('product-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'product-modal') closeProductModal();
+        });
+
+        document.getElementById('cart-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'cart-modal') toggleCartModal();
+        });
+
+        // Initial Render on Page Load
+        window.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            renderComparisonTable();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
