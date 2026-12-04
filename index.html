@@ -3,14 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vaseline kik Laos - ແນະນຳໂລຊັນບຳລຸງຜິວ Vaseline kik</title>
+    <title>Kik Shoes - ຮ້ານເກີບທັນສະໄໝ ຄຸນນະພາບດີ</title>
     <!-- Load Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Load Noto Sans Lao & Inter Fonts from Google Fonts -->
+    <!-- Load Noto Sans Lao & Inter Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Lao:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Load Font Awesome for Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Lao:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Load Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <script>
@@ -21,23 +21,19 @@
                         sans: ['"Noto Sans Lao"', '"Inter"', 'sans-serif'],
                     },
                     colors: {
-                        vaseline: {
-                            navy: '#003057',
-                            blue: '#005596',
-                            lightBlue: '#EBF5FF',
-                            pink: '#FDF2F5',
-                            rose: '#E87A90',
-                            gold: '#D4AF37',
-                            cream: '#FAF8F5',
-                            green: '#E8F5E9',
-                            yellow: '#FFF9E6',
-                            purple: '#F3E8FF',
-                            cocoa: '#F5EBE0'
+                        shoe: {
+                            dark: '#0F172A',
+                            slate: '#1E293B',
+                            coral: '#F97316',
+                            coralHover: '#EA580C',
+                            indigo: '#4F46E5',
+                            light: '#F8FAFC',
+                            surface: '#FFFFFF'
                         }
                     },
                     boxShadow: {
-                        'soft': '0 10px 30px -5px rgba(0, 48, 87, 0.06)',
-                        'card': '0 4px 20px -2px rgba(0, 48, 87, 0.08)',
+                        'soft': '0 12px 32px -6px rgba(15, 23, 42, 0.08)',
+                        'card': '0 4px 20px -2px rgba(15, 23, 42, 0.05)',
                     }
                 }
             }
@@ -46,197 +42,204 @@
     <style>
         body {
             font-family: 'Noto Sans Lao', 'Inter', sans-serif;
-            background-color: #FAF8F5;
-            color: #1E293B;
+            background-color: #F8FAFC;
+            color: #0F172A;
         }
-        /* Custom subtle scrollbar */
+        .glass-header {
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .sneaker-float {
+            animation: sneakerFloat 4s ease-in-out infinite;
+        }
+        @keyframes sneakerFloat {
+            0%, 100% { transform: translateY(0px) rotate(-4deg); }
+            50% { transform: translateY(-10px) rotate(-1deg); }
+        }
+        /* Custom Scrollbar */
         ::-webkit-scrollbar {
             width: 8px;
         }
         ::-webkit-scrollbar-track {
-            background: #FAF8F5;
+            background: #F1F5F9;
         }
         ::-webkit-scrollbar-thumb {
             background: #CBD5E1;
             border-radius: 10px;
         }
         ::-webkit-scrollbar-thumb:hover {
-            background: #003057;
-        }
-        .glass-nav {
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-        }
-        .bottle-float {
-            animation: float 4s ease-in-out infinite;
-        }
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-8px); }
+            background: #F97316;
         }
     </style>
 </head>
-<body class="antialiased selection:bg-vaseline-rose selection:text-white">
+<body class="antialiased selection:bg-shoe-coral selection:text-white">
 
     <!-- Toast Notification Container (Replaces alert()) -->
     <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-    <!-- Navigation Bar -->
-    <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/70 transition-all duration-300">
+    <!-- 1. Sticky Header -->
+    <header class="sticky top-0 z-40 glass-header border-b border-slate-200/80 transition-all">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20 gap-4">
                 <!-- Brand Logo -->
                 <a href="#" class="flex items-center gap-3 group shrink-0">
-                    <div class="w-11 h-11 rounded-2xl bg-vaseline-navy flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
-                        <span class="font-bold text-xl tracking-tighter">V</span>
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-shoe-dark to-shoe-slate flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform relative overflow-hidden">
+                        <i class="fa-solid fa-shoe-prints text-lg text-shoe-coral -rotate-12"></i>
                     </div>
                     <div>
                         <div class="flex items-center gap-1.5">
-                            <span class="font-extrabold text-xl tracking-tight text-vaseline-navy">Vaseline kik</span>
-                            <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-vaseline-pink text-vaseline-rose border border-vaseline-rose/20">Laos</span>
+                            <span class="font-extrabold text-xl tracking-tight text-shoe-dark">Kik Shoes</span>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-orange-100 text-shoe-coral border border-orange-200">Laos</span>
                         </div>
-                        <p class="text-xs text-slate-500 hidden sm:block">ສູນແນະນຳຜະລິດຕະພັນບຳລຸງຜິວ Vaseline kik</p>
+                        <p class="text-xs text-slate-500 hidden sm:block">ຮ້ານເກີບທັນສະໄໝ ຄຸນນະພາບດີ</p>
                     </div>
                 </a>
 
                 <!-- Desktop Navigation Links -->
-                <nav class="hidden md:flex items-center space-x-7 text-sm font-medium text-slate-600">
-                    <a href="#skin-quiz" class="hover:text-vaseline-navy transition-colors">ຄົ້ນຫາສູດທີ່ເໝາະສົມ</a>
-                    <a href="#products" class="hover:text-vaseline-navy transition-colors">ສິນຄ້າທັງໝົດ</a>
-                    <a href="#compare" class="hover:text-vaseline-navy transition-colors">ປຽບທຽບສູດ</a>
-                    <a href="#tips" class="hover:text-vaseline-navy transition-colors">ເຄັດລັບບຳລຸງຜິວ</a>
+                <nav class="hidden lg:flex items-center space-x-7 text-sm font-semibold text-slate-600">
+                    <a href="#home" class="hover:text-shoe-coral transition-colors">ໜ້າຫຼັກ</a>
+                    <a href="#products" class="hover:text-shoe-coral transition-colors">ສິນຄ້າທັງໝົດ</a>
+                    <a href="#size-guide" class="hover:text-shoe-coral transition-colors">ຄູ່ມືເລືອກໄຊສ໌</a>
+                    <a href="#footer-contact" class="hover:text-shoe-coral transition-colors">ຕິດຕໍ່</a>
                 </nav>
 
-                <!-- Search & Cart Actions -->
-                <div class="flex items-center gap-2 sm:gap-3">
-                    <!-- Search Input -->
-                    <div class="relative hidden sm:block w-48 lg:w-64">
-                        <input type="text" id="search-input" placeholder="ຄົ້ນຫາຊື່ສູດ, ບັນຫາຜິວ..." 
-                            class="w-full pl-9 pr-4 py-2 text-sm bg-slate-100/80 border border-transparent focus:border-vaseline-navy/30 focus:bg-white rounded-full outline-none transition-all">
+                <!-- Search & Cart Button -->
+                <div class="flex items-center gap-2.5 sm:gap-3">
+                    <!-- Real-time Search Input (Desktop) -->
+                    <div class="relative hidden sm:block w-52 md:w-64">
+                        <input type="text" id="desktop-search" placeholder="ຄົ້ນຫາເກີບແລ່ນ, ເກີບແຟຊັ່ນ..." 
+                            class="w-full pl-9 pr-4 py-2 text-sm bg-slate-100/90 border border-transparent focus:border-shoe-coral/40 focus:bg-white rounded-full outline-none transition-all">
                         <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
                     </div>
 
-                    <!-- Cart / Inquiry List Button -->
-                    <button onclick="toggleCartModal()" class="relative p-3 rounded-2xl bg-vaseline-navy text-white hover:bg-vaseline-blue transition-all shadow-sm flex items-center gap-2 cursor-pointer" aria-label="ກະຕ່າສິນຄ້າ">
-                        <i class="fa-solid fa-bag-shopping text-base"></i>
-                        <span class="text-xs font-semibold hidden lg:inline">ລາຍການສົນໃຈ</span>
-                        <span id="cart-badge" class="bg-vaseline-rose text-white text-[11px] font-bold w-5 h-5 rounded-full flex items-center justify-center shadow-sm">0</span>
+                    <!-- Shopping Cart Button -->
+                    <button onclick="toggleCartDrawer()" class="relative p-3 rounded-2xl bg-shoe-dark hover:bg-shoe-slate text-white transition-all shadow-sm flex items-center gap-2 cursor-pointer" aria-label="ກະຕ່າສິນຄ້າ">
+                        <i class="fa-solid fa-bag-shopping text-base text-shoe-coral"></i>
+                        <span class="text-xs font-bold hidden md:inline">ກະຕ່າສິນຄ້າ</span>
+                        <span id="cart-badge" class="bg-shoe-coral text-white text-[11px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center shadow-xs">0</span>
                     </button>
                 </div>
             </div>
-            
+
             <!-- Mobile Search Bar -->
             <div class="pb-3 sm:hidden">
                 <div class="relative w-full">
-                    <input type="text" id="mobile-search-input" placeholder="ຄົ້ນຫາໂລຊັນ Vaseline kik..." 
-                        class="w-full pl-9 pr-4 py-2 text-sm bg-slate-100 rounded-full outline-none focus:ring-2 focus:ring-vaseline-navy/20">
+                    <input type="text" id="mobile-search" placeholder="ຄົ້ນຫາຊື່ເກີບ, ປະເພດເກີບ..." 
+                        class="w-full pl-9 pr-4 py-2 text-sm bg-slate-100 rounded-full outline-none focus:ring-2 focus:ring-shoe-coral/30">
                     <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-xs"></i>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Hero Section -->
-    <section class="relative overflow-hidden bg-gradient-to-br from-vaseline-pink via-white to-vaseline-lightBlue pt-10 pb-16 lg:py-20">
-        <!-- Decorative Background Circles -->
-        <div class="absolute -top-24 -right-24 w-96 h-96 bg-vaseline-rose/10 rounded-full blur-3xl pointer-events-none"></div>
-        <div class="absolute bottom-0 left-10 w-72 h-72 bg-vaseline-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+    <!-- 2. Hero Banner Section -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-br from-slate-50 via-white to-orange-50/60 pt-10 pb-16 lg:py-20 border-b border-slate-200/70">
+        <!-- Decorative Ambient Shapes -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-shoe-coral/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-10 w-80 h-80 bg-shoe-indigo/10 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                <!-- Left Text Content -->
+                <!-- Left Text & CTA -->
                 <div class="lg:col-span-7 text-center lg:text-left space-y-6">
-                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white shadow-sm border border-vaseline-rose/20 text-xs font-semibold text-vaseline-navy">
-                        <span class="w-2 h-2 rounded-full bg-vaseline-rose animate-ping"></span>
-                        <span>ຜູ້ຊ່ຽວຊານດ້ານການຟື້ນບຳລຸງຜິວຫຼາຍກວ່າ 150 ປີ</span>
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white shadow-xs border border-orange-100 text-xs font-bold text-shoe-coral">
+                        <span class="w-2 h-2 rounded-full bg-shoe-coral animate-ping"></span>
+                        <span>ຄໍເລັກຊັນໃໝ່ 2026 • ໃສ່ສະບາຍ ນ້ຳໜັກເບົາ ທົນທານ</span>
                     </div>
-                    
-                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-vaseline-navy leading-tight">
-                        ເຜີຍຜິວສຸຂະພາບດີ <span class="text-transparent bg-clip-text bg-gradient-to-r from-vaseline-rose to-amber-500">ກະຈ່າງໃສ & ຊຸ່ມຊື່ນ</span> ດ້ວຍໂລຊັນ Vaseline kik
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-shoe-dark leading-tight">
+                        ກ້າວເດີນຢ່າງໝັ້ນໃຈ ໄປກັບ <span class="text-transparent bg-clip-text bg-gradient-to-r from-shoe-coral to-shoe-indigo">ເກີບແຟຊັ່ນ & ເກີບກິລາ</span> ລະດັບພຣີມຽມ
                     </h1>
-                    
+
                     <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
-                        ຄົ້ນພົບໂລຊັນບຳລຸງຜິວກາຍ Vaseline kik ທີ່ອອກແບບມາເພື່ອຕອບໂຈດທຸກສະພາບຜິວ ບໍ່ວ່າຈະເປັນຜິວແຫ້ງກ້ານ, ຜິວໝອງຄ້ຳຈາກແສງແດດ ຫຼື ຕ້ອງການຜິວฉ่ำໂກລເປັນທຳມະຊາດ.
+                        ສູນລວມເກີບຄຸນນະພາບດີຈາກຮ້ານ <strong>Kik Shoes</strong> ບໍ່ວ່າຈະເປັນເກີບແລ່ນອອກກຳລັງກາຍ, ເກີບຜ້າໃບແຟຊັ່ນ, ເກີບສຸພາບເຮັດວຽກ ຫຼື ເກີບແຕະລຳລອງ ມີຄົບທຸກໄຊສ໌ 36 - 44.
                     </p>
-                    
+
                     <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-                        <a href="#skin-quiz" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-vaseline-navy text-white font-semibold text-sm hover:bg-vaseline-blue shadow-lg shadow-vaseline-navy/20 transition-all flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-wand-magic-sparkles"></i>
-                            <span>ເລືອກສູດທີ່ເໝາະກັບຜິວທ່ານ</span>
+                        <a href="#products" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-shoe-coral hover:bg-shoe-coralHover text-white font-bold text-sm shadow-lg shadow-orange-500/25 transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-fire"></i>
+                            <span>ເລືອກເບິ່ງເກີບທັງໝົດ</span>
                         </a>
-                        <a href="#products" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white text-vaseline-navy border border-slate-200 font-semibold text-sm hover:border-vaseline-navy/40 shadow-sm transition-all flex items-center justify-center gap-2">
-                            <span>ເບິ່ງສິນຄ້າທັງໝົດ</span>
-                            <i class="fa-solid fa-arrow-down text-xs"></i>
+                        <a href="#size-guide" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-shoe-dark border border-slate-200 font-bold text-sm shadow-xs transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-ruler-horizontal text-shoe-indigo"></i>
+                            <span>ກວດສອບຕາຕະລາງໄຊສ໌ເກີບ</span>
                         </a>
                     </div>
 
-                    <!-- Trust Badges -->
-                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/60 max-w-lg mx-auto lg:mx-0">
+                    <!-- Store Highlights -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200/70 max-w-lg mx-auto lg:mx-0">
                         <div>
-                            <p class="text-xl sm:text-2xl font-extrabold text-vaseline-navy">100%</p>
-                            <p class="text-xs text-slate-500">ສິນຄ້າຂອງແທ້</p>
+                            <p class="text-xl sm:text-2xl font-extrabold text-shoe-dark">EU 36-44</p>
+                            <p class="text-xs text-slate-500">ມີຄົບທຸກຂະໜາດ</p>
                         </div>
                         <div>
-                            <p class="text-xl sm:text-2xl font-extrabold text-vaseline-navy">6 ສູດຍອດນິຍົມ</p>
-                            <p class="text-xs text-slate-500">ຄົບທຸກບັນຫາຜິວ</p>
+                            <p class="text-xl sm:text-2xl font-extrabold text-shoe-coral">ນຸ່ມສະບາຍ</p>
+                            <p class="text-xs text-slate-500">ພື້ນຮອງຮັບແຮງກະແທກ</p>
                         </div>
                         <div>
-                            <p class="text-xl sm:text-2xl font-extrabold text-vaseline-navy">24 ຊມ.</p>
-                            <p class="text-xs text-slate-500">ລັອກຄວາມຊຸ່ມຊື່ນ</p>
+                            <p class="text-xl sm:text-2xl font-extrabold text-shoe-indigo">ສົ່ງທົ່ວລາວ</p>
+                            <p class="text-xs text-slate-500">ຮັບປະກັນສິນຄ້າກົງປົກ</p>
                         </div>
                     </div>
                 </div>
 
-                <!-- Right Visual Showcase Card -->
+                <!-- Right Custom Detailed SVG Sneaker Card -->
                 <div class="lg:col-span-5 flex justify-center">
-                    <div class="relative w-full max-w-md bg-white/80 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-soft border border-white">
-                        <div class="flex justify-between items-center mb-4">
-                            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">
-                                <i class="fa-solid fa-crown text-amber-500 mr-1"></i> ຂາຍດີອັນດັບ 1
+                    <div class="relative w-full max-w-md bg-white/90 backdrop-blur-md rounded-3xl p-6 sm:p-8 shadow-soft border border-white">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="px-3 py-1 rounded-full bg-orange-100 text-shoe-coral text-xs font-bold">
+                                <i class="fa-solid fa-bolt mr-1"></i> ລຸ້ນຍອດນິຍົມ
                             </span>
-                            <span class="text-xs font-semibold text-slate-400">Gluta-Hya Series</span>
-                        </div>
-                        
-                        <!-- Custom SVG Illustration of Vaseline Lotion Bottles -->
-                        <div class="h-64 rounded-2xl bg-gradient-to-b from-pink-50 to-rose-100/70 flex items-center justify-center relative overflow-hidden p-4">
-                            <svg class="w-48 h-56 bottle-float drop-shadow-xl" viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <!-- Bottle Cap / Pump -->
-                                <rect x="82" y="12" width="36" height="14" rx="4" fill="#003057"/>
-                                <path d="M90 12V6C90 4 92 2 95 2H122C125 2 127 4 127 7V9H105V12H90Z" fill="#003057"/>
-                                <!-- Bottle Neck -->
-                                <rect x="86" y="26" width="28" height="12" fill="#F8BBD0"/>
-                                <!-- Bottle Body -->
-                                <path d="M62 52C62 42 74 38 86 38H114C126 38 138 42 138 52L144 205C145 218 135 228 122 228H78C65 228 55 218 56 205L62 52Z" fill="url(#pinkBottleGrad)"/>
-                                <!-- Highlight Reflection -->
-                                <path d="M70 55C70 50 74 47 78 47H83C80 90 79 160 81 215H74C69 215 67 210 67 203L70 55Z" fill="white" fill-opacity="0.45"/>
-                                <!-- Vaseline Shield Logo -->
-                                <path d="M80 72C80 68 90 65 100 65C110 65 120 68 120 72V86C120 96 100 103 100 103C100 103 80 96 80 86V72Z" fill="#003057"/>
-                                <text x="100" y="85" text-anchor="middle" fill="white" font-size="7.5" font-weight="bold" font-family="sans-serif">Vaseline kik</text>
-                                <!-- Label Text -->
-                                <text x="100" y="122" text-anchor="middle" fill="#881337" font-size="8" font-weight="bold" font-family="sans-serif">HEALTHY BRIGHT</text>
-                                <text x="100" y="136" text-anchor="middle" fill="#003057" font-size="11" font-weight="800" font-family="sans-serif">GLUTA-HYA</text>
-                                <text x="100" y="149" text-anchor="middle" fill="#9F1239" font-size="7.5" font-weight="600" font-family="sans-serif">DEWY RADIANCE</text>
-                                <!-- Decorative Droplet -->
-                                <path d="M100 165C100 165 110 176 110 183C110 188.5 105.5 193 100 193C94.5 193 90 188.5 90 183C90 176 100 165 100 165Z" fill="#FFFFFF" fill-opacity="0.8"/>
-                                <defs>
-                                    <linearGradient id="pinkBottleGrad" x1="56" y1="38" x2="144" y2="228" gradientUnits="userSpaceOnUse">
-                                        <stop stop-color="#FCE7F3"/>
-                                        <stop offset="0.5" stop-color="#F9A8D4"/>
-                                        <stop offset="1" stop-color="#F472B6"/>
-                                    </linearGradient>
-                                </defs>
-                            </svg>
+                            <span class="text-xs font-bold text-slate-400">AirStride Pro X</span>
                         </div>
 
-                        <div class="mt-5 space-y-2">
-                            <h3 class="font-bold text-lg text-vaseline-navy">Vaseline kik Gluta-Hya Dewy Radiance</h3>
-                            <p class="text-xs text-slate-600 leading-relaxed">ເຊຣັມເບີສໂລຊັນ ແຕກຕົວເປັນນ້ຳ ຊຶມໄວ ບໍ່ໜຽວເໜິະໜະ ໃຫ້ຜິວດູກະຈ່າງໃສฉ่ำໂກລພາຍໃນ 5 ວັນ.</p>
-                            <div class="pt-2 flex items-center justify-between">
-                                <span class="text-base font-extrabold text-vaseline-rose">95,000 ກີບ</span>
-                                <button onclick="openProductModal('gluta-pink')" class="text-xs font-bold text-vaseline-navy hover:underline flex items-center gap-1 cursor-pointer">
-                                    <span>ເບິ່ງລາຍລະອຽດ</span>
-                                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        <!-- Detailed Athletic Sneaker SVG -->
+                        <div class="h-64 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 flex items-center justify-center p-4 relative overflow-hidden">
+                            <div class="absolute inset-0 opacity-20" style="background-image: radial-gradient(#F97316 1px, transparent 1px); background-size: 16px 16px;"></div>
+                            <svg class="w-72 h-52 sneaker-float drop-shadow-2xl" viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <!-- Ground Shadow -->
+                                <ellipse cx="160" cy="178" rx="125" ry="10" fill="black" fill-opacity="0.35"/>
+                                <!-- Outsole Base -->
+                                <path d="M32 142C32 154 45 162 68 162H262C282 162 292 152 290 140C288 130 275 128 255 130L185 136L85 132C55 130 32 132 32 142Z" fill="#FFFFFF"/>
+                                <!-- Midsole Accent Stripe -->
+                                <path d="M40 146H282C280 153 272 157 260 157H66C49 157 42 152 40 146Z" fill="#F97316"/>
+                                <!-- Air Cushion Bubble -->
+                                <rect x="62" y="143" width="44" height="10" rx="5" fill="#38BDF8" fill-opacity="0.85"/>
+                                <!-- Upper Shoe Body -->
+                                <path d="M44 134C42 110 52 84 74 74C88 68 102 82 118 82C134 82 148 56 164 52C176 49 186 64 198 78C218 96 254 104 278 118C288 124 290 132 286 138L185 138L44 134Z" fill="url(#heroShoeGrad)"/>
+                                <!-- Dynamic Side Swoosh / Accent -->
+                                <path d="M78 114C115 118 165 104 218 84C195 108 152 126 92 124C78 123 70 113 78 114Z" fill="#F97316"/>
+                                <path d="M95 122C132 124 176 112 225 93C205 114 166 130 110 128L95 122Z" fill="#FFFFFF" fill-opacity="0.9"/>
+                                <!-- Ankle Collar & Tongue -->
+                                <path d="M74 74C84 66 102 68 116 78L104 88C92 80 80 80 74 74Z" fill="#0F172A"/>
+                                <path d="M148 56C155 44 168 42 175 52L166 66L148 56Z" fill="#F97316"/>
+                                <!-- Shoe Laces -->
+                                <line x1="168" y1="66" x2="184" y2="62" stroke="white" stroke-width="4" stroke-linecap="round"/>
+                                <line x1="180" y1="76" x2="196" y2="71" stroke="white" stroke-width="4" stroke-linecap="round"/>
+                                <line x1="193" y1="86" x2="209" y2="81" stroke="white" stroke-width="4" stroke-linecap="round"/>
+                                <line x1="207" y1="95" x2="222" y2="90" stroke="white" stroke-width="4" stroke-linecap="round"/>
+                                <!-- Heel Pull Tab -->
+                                <path d="M52 84L42 74C40 72 42 68 46 69L60 76L52 84Z" fill="#F97316"/>
+                                <defs>
+                        <!-- Detailed Athletic Sneaker Photo -->
+                        <div class="h-64 rounded-2xl bg-slate-900 flex items-center justify-center relative overflow-hidden group">
+                            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=85" 
+                                 alt="Kik AirStride Pro Running" 
+                                 onerror="this.onerror=null; this.src='https://placehold.co/600x400/1E293B/F97316?text=Kik+AirStride+Pro';"
+                                 class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent pointer-events-none"></div>
+                        </div>
+
+                        <div class="mt-5 flex items-center justify-between">
+                            <div>
+                                <h3 class="font-bold text-base text-shoe-dark">Kik AirStride Pro Running</h3>
+                                <p class="text-xs text-slate-500 mt-0.5">ເກີບແລ່ນນ້ຳໜັກເບົາ ລະບາຍອາກາດດີເຍ້ຽມ</p>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-base font-extrabold text-shoe-coral">380,000 ກີບ</span>
+                                <button onclick="openProductModal('airstride-pro')" class="block text-xs font-bold text-shoe-indigo hover:underline mt-0.5 cursor-pointer">
+                                    ເລືອກໄຊສ໌ <i class="fa-solid fa-arrow-right text-[10px]"></i>
                                 </button>
                             </div>
                         </div>
@@ -246,299 +249,239 @@
         </div>
     </section>
 
-    <!-- Interactive Skin-Type & Concern Finder Section -->
-    <section id="skin-quiz" class="py-14 bg-white border-y border-slate-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="text-xs font-bold uppercase tracking-wider text-vaseline-rose">Personal Skin Finder</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-vaseline-navy mt-1">ເລືອກສູດທີ່ເໝາະກັບຜິວຂອງທ່ານ</h2>
-                <p class="text-sm text-slate-500 mt-2">ກົດເລືອກບັນຫາຜິວ ຫຼື ຄວາມຕ້ອງການຂອງທ່ານ ເພື່ອໃຫ້ລະບົບແນະນຳໂລຊັນ Vaseline kik ທີ່ຕອບໂຈດທີ່ສຸດ</p>
-            </div>
-
-            <!-- Interactive Concern Cards -->
-            <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4" id="concern-buttons">
-                <button onclick="filterByConcern('all')" data-concern="all" class="concern-btn active-concern p-4 rounded-2xl border-2 border-vaseline-navy bg-vaseline-navy text-white text-left transition-all cursor-pointer shadow-sm">
-                    <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center mb-3">
-                        <i class="fa-solid fa-layer-group text-base"></i>
-                    </div>
-                    <h3 class="font-bold text-sm">ສະແດງທັງໝົດ</h3>
-                    <p class="text-[11px] opacity-80 mt-0.5">ໂລຊັນທັງ 6 ສູດ</p>
-                </button>
-
-                <button onclick="filterByConcern('dry')" data-concern="dry" class="concern-btn p-4 rounded-2xl border-2 border-slate-100 bg-vaseline-yellow/50 hover:border-amber-300 text-slate-800 text-left transition-all cursor-pointer">
-                    <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center mb-3">
-                        <i class="fa-solid fa-droplet text-base"></i>
-                    </div>
-                    <h3 class="font-bold text-sm text-vaseline-navy">ຜິວແຫ້ງຫຼາຍ / ແຫ້ງກ້ານ</h3>
-                    <p class="text-[11px] text-slate-500 mt-0.5">ຟື້ນບຳລຸງລ້ຳລຶກ</p>
-                </button>
-
-                <button onclick="filterByConcern('dull')" data-concern="dull" class="concern-btn p-4 rounded-2xl border-2 border-slate-100 bg-vaseline-pink/60 hover:border-rose-300 text-slate-800 text-left transition-all cursor-pointer">
-                    <div class="w-9 h-9 rounded-xl bg-rose-100 text-vaseline-rose flex items-center justify-center mb-3">
-                        <i class="fa-solid fa-sparkles text-base"></i>
-                    </div>
-                    <h3 class="font-bold text-sm text-vaseline-navy">ຜິວໝອງຄ້ຳ / ຢາກຜິວໃສ</h3>
-                    <p class="text-[11px] text-slate-500 mt-0.5">ປັບຜິວກະຈ່າງໃສฉ่ำໂກລ</p>
-                </button>
-
-                <button onclick="filterByConcern('dehydrated')" data-concern="dehydrated" class="concern-btn p-4 rounded-2xl border-2 border-slate-100 bg-vaseline-green/60 hover:border-emerald-300 text-slate-800 text-left transition-all cursor-pointer">
-                    <div class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-3">
-                        <i class="fa-solid fa-leaf text-base"></i>
-                    </div>
-                    <h3 class="font-bold text-sm text-vaseline-navy">ຜິວຂາດຄວາມຊຸ່ມຊື່ນ</h3>
-                    <p class="text-[11px] text-slate-500 mt-0.5">ເຕີມນ້ຳໃຫ້ຜິວເຢັນສົດຊື່ນ</p>
-                </button>
-
-                <button onclick="filterByConcern('sun')" data-concern="sun" class="concern-btn col-span-2 lg:col-span-1 p-4 rounded-2xl border-2 border-slate-100 bg-vaseline-lightBlue/60 hover:border-blue-300 text-slate-800 text-left transition-all cursor-pointer">
-                    <div class="w-9 h-9 rounded-xl bg-blue-100 text-vaseline-blue flex items-center justify-center mb-3">
-                        <i class="fa-solid fa-sun text-base"></i>
-                    </div>
-                    <h3 class="font-bold text-sm text-vaseline-navy">ປົກປ້ອງແສງແດດ</h3>
-                    <p class="text-[11px] text-slate-500 mt-0.5">ປ້ອງກັນ UVA & UVB</p>
-                </button>
-            </div>
-
-            <!-- Dynamic Recommendation Banner -->
-            <div id="recommendation-banner" class="hidden mt-6 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-vaseline-navy to-vaseline-blue text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-md">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center shrink-0">
-                        <i class="fa-solid fa-check text-amber-300"></i>
-                    </div>
-                    <div>
-                        <p class="text-xs text-blue-200 font-medium">ຜົນການແນະນຳສຳລັບທ່ານ:</p>
-                        <p id="recommendation-text" class="text-sm sm:text-base font-bold"></p>
-                    </div>
-                </div>
-                <button onclick="filterByConcern('all')" class="text-xs bg-white/15 hover:bg-white/25 px-4 py-2 rounded-xl font-semibold transition-colors cursor-pointer shrink-0">
-                    ລ້າງຕົວກອງ
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Product Showcase Grid -->
+    <!-- 3. Category Filter Pills & 4. Product Showcase Grid -->
     <section id="products" class="py-16">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
                 <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-vaseline-gold">Vaseline kik Collection</span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-vaseline-navy mt-1">ໂລຊັນ Vaseline kik ຍອດນິຍົມ</h2>
+                    <span class="text-xs font-bold uppercase tracking-wider text-shoe-coral">Footwear Collection</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-shoe-dark mt-1">ເລືອກເບິ່ງເກີບຕາມສະໄຕລ໌ຂອງທ່ານ</h2>
                 </div>
-                <p id="product-count-label" class="text-sm text-slate-500 font-medium">ກຳລັງສະແດງ 6 ລາຍການ</p>
+                <span id="product-count" class="text-sm font-semibold text-slate-500 bg-white px-4 py-2 rounded-full border border-slate-200/80 self-start md:self-auto">
+                    ສະແດງ 8 ລາຍການ
+                </span>
             </div>
 
-            <!-- Products Grid Container -->
-            <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-                <!-- Populated dynamically via JavaScript -->
+            <!-- Category Filter Pills -->
+            <div class="flex flex-wrap items-center gap-2.5 mb-10" id="category-pills">
+                <button onclick="filterShoes('all')" data-cat="all" class="cat-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-shoe-dark text-white shadow-sm transition-all cursor-pointer flex items-center gap-2">
+                    <i class="fa-solid fa-layer-group"></i>
+                    <span>ທັງໝົດ</span>
+                </button>
+                <button onclick="filterShoes('sports')" data-cat="sports" class="cat-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-shoe-coral transition-all cursor-pointer flex items-center gap-2">
+                    <i class="fa-solid fa-person-running text-shoe-coral"></i>
+                    <span>ເກີບກິລາ & ແລ່ນ</span>
+                </button>
+                <button onclick="filterShoes('fashion')" data-cat="fashion" class="cat-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-shoe-coral transition-all cursor-pointer flex items-center gap-2">
+                    <i class="fa-solid fa-star text-shoe-indigo"></i>
+                    <span>ເກີບແຟຊັ່ນ</span>
+                </button>
+                <button onclick="filterShoes('formal')" data-cat="formal" class="cat-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-shoe-coral transition-all cursor-pointer flex items-center gap-2">
+                    <i class="fa-solid fa-briefcase text-slate-700"></i>
+                    <span>ເກີບສຸພາບ/ເຮັດວຽກ</span>
+                </button>
+                <button onclick="filterShoes('sandals')" data-cat="sandals" class="cat-pill px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-shoe-coral transition-all cursor-pointer flex items-center gap-2">
+                    <i class="fa-solid fa-sun text-amber-500"></i>
+                    <span>ເກີບແຕະ & ລຳລອງ</span>
+                </button>
+            </div>
+
+            <!-- 8 Products Grid -->
+            <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Rendered dynamically via JS -->
             </div>
 
             <!-- Empty Search State -->
-            <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-100">
+            <div id="empty-state" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200/70">
                 <div class="w-16 h-16 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-4 text-2xl">
-                    <i class="fa-solid fa-magnifying-glass"></i>
+                    <i class="fa-solid fa-shoe-prints"></i>
                 </div>
-                <h3 class="text-lg font-bold text-vaseline-navy">ບໍ່ພົບສິນຄ້າທີ່ທ່ານຄົ້ນຫາ</h3>
+                <h3 class="text-lg font-bold text-shoe-dark">ບໍ່ພົບເກີບທີ່ທ່ານຄົ້ນຫາ</h3>
                 <p class="text-sm text-slate-500 mt-1">ລອງປ່ຽນຄຳຄົ້ນຫາ ຫຼື ກົດເບິ່ງສິນຄ້າທັງໝົດ</p>
-                <button onclick="resetFilters()" class="mt-4 px-6 py-2.5 rounded-xl bg-vaseline-navy text-white text-sm font-semibold hover:bg-vaseline-blue transition-colors cursor-pointer">
-                    ສະແດງສິນຄ້າທັງໝົດ
+                <button onclick="resetFilters()" class="mt-4 px-6 py-2.5 rounded-xl bg-shoe-coral text-white text-sm font-bold hover:bg-shoe-coralHover transition-colors cursor-pointer">
+                    ສະແດງເກີບທັງໝົດ
                 </button>
             </div>
         </div>
     </section>
 
-    <!-- Formula Comparison Table Section -->
-    <section id="compare" class="py-16 bg-white border-t border-slate-100">
+    <!-- 5. Interactive Shoe Size Guide & Foot Measurement Section -->
+    <section id="size-guide" class="py-16 bg-white border-t border-slate-200/70">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-2xl mx-auto mb-10">
-                <span class="text-xs font-bold uppercase tracking-wider text-vaseline-blue">Formula Comparison</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-vaseline-navy mt-1">ຕາຕະລາງປຽບທຽບແຕ່ລະສູດ</h2>
-                <p class="text-sm text-slate-500 mt-2">ປຽບທຽບຈຸດເດັ່ນ, ເນື້ອສຳຜັດ ແລະ ສະພາບຜິວທີ່ເໝາະສົມ ເພື່ອການຕັດສິນໃຈທີ່ງ່າຍຂຶ້ນ</p>
+                <span class="text-xs font-bold uppercase tracking-wider text-shoe-indigo">Shoe Size Guide</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-shoe-dark mt-1">ຄູ່ມື & ຕາຕະລາງທຽບໄຊສ໌ເກີບ</h2>
+                <p class="text-sm text-slate-500 mt-2">ວັດຄວາມຍາວຕີນຂອງທ່ານເປັນຊັງຕີແມັດ (CM) ຫຼື ໃສ່ຄວາມຍາວຕີນເພື່ອໃຫ້ລະບົບແນະນຳໄຊສ໌ EU ທີ່ພໍດີ</p>
             </div>
 
-            <div class="overflow-x-auto rounded-3xl border border-slate-200/80 shadow-soft bg-white">
-                <table class="w-full text-left border-collapse min-w-[760px]">
+            <!-- Interactive Foot Length Calculator -->
+            <div class="max-w-xl mx-auto mb-10 bg-gradient-to-r from-slate-900 to-indigo-950 rounded-3xl p-6 text-white shadow-soft">
+                <div class="flex flex-col sm:flex-row items-center gap-4">
+                    <div class="flex-1 w-full">
+                        <label for="foot-cm-input" class="block text-xs font-bold text-orange-300 mb-1.5">
+                            <i class="fa-solid fa-ruler mr-1"></i> ປ້ອນຄວາມຍາວຕີນຂອງທ່ານ (22.5 - 28.5 CM):
+                        </label>
+                        <div class="flex gap-2">
+                            <input type="number" step="0.5" min="22" max="29" id="foot-cm-input" placeholder="ຕົວຢ່າງ: 25.5" 
+                                class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-white/20 text-white placeholder-slate-400 text-sm outline-none focus:border-shoe-coral">
+                            <button onclick="calculateShoeSize()" class="px-5 py-2.5 rounded-xl bg-shoe-coral hover:bg-shoe-coralHover text-white font-bold text-xs shrink-0 transition-colors cursor-pointer">
+                                ຄຳນວນໄຊສ໌
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div id="size-calc-result" class="hidden mt-4 pt-3 border-t border-white/15 text-xs sm:text-sm flex items-center justify-between">
+                    <span id="size-calc-text" class="font-bold text-emerald-300"></span>
+                    <span class="text-[11px] text-slate-300">*ຖ້າຕີນກວ້າງແນະນຳເພີ່ມ 0.5-1 ໄຊສ໌</span>
+                </div>
+            </div>
+
+            <!-- Size Chart Table -->
+            <div class="overflow-x-auto rounded-3xl border border-slate-200/80 shadow-card bg-white max-w-4xl mx-auto">
+                <table class="w-full text-center border-collapse min-w-[540px]">
                     <thead>
-                        <tr class="bg-vaseline-navy text-white text-sm">
-                            <th class="py-4 px-6 font-bold">ຊື່ສູດຜະລິດຕະພັນ</th>
-                            <th class="py-4 px-5 font-bold">ຈຸດເດັ່ນຫຼັກ</th>
-                            <th class="py-4 px-5 font-bold">ເນື້ອສຳຜັດ (Texture)</th>
-                            <th class="py-4 px-5 font-bold">ເໝາະສຳລັບສະພາບຜິວ</th>
-                            <th class="py-4 px-5 font-bold text-right">ລາຄາແນະນຳ</th>
+                        <tr class="bg-shoe-dark text-white text-xs sm:text-sm">
+                            <th class="py-3.5 px-4 font-bold">ໄຊສ໌ EU (ມາດຕະຖານ)</th>
+                            <th class="py-3.5 px-4 font-bold">ໄຊສ໌ US (ຊາຍ/ຍິງ)</th>
+                            <th class="py-3.5 px-4 font-bold">ຄວາມຍາວຕີນ (CM)</th>
+                            <th class="py-3.5 px-4 font-bold">ຄຳແນະນຳ</th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-slate-100 text-sm" id="comparison-table-body">
-                        <!-- Populated dynamically via JS -->
+                    <tbody class="divide-y divide-slate-100 text-xs sm:text-sm" id="size-chart-body">
+                        <tr class="hover:bg-orange-50/50"><td class="py-3 font-extrabold text-shoe-dark">EU 36</td><td>US 5.5</td><td class="font-bold text-shoe-coral">23.0 cm</td><td class="text-slate-500">ເໝາະສຳລັບຜູ້ຍິງຕີນນ້ອຍ</td></tr>
+                        <tr class="bg-slate-50/50 hover:bg-orange-50/50"><td class="py-3 font-extrabold text-shoe-dark">EU 37</td><td>US 6.5</td><td class="font-bold text-shoe-coral">23.5 cm</td><td class="text-slate-500">ໄຊສ໌ມາດຕະຖານຜູ້ຍິງ</td></tr>
+                        <tr class="hover:bg-orange-50/50"><td class="py-3 font-extrabold text-shoe-dark">EU 38</td><td>US 7.5</td><td class="font-bold text-shoe-coral">24.0 cm</td><td class="text-slate-500">ໄຊສ໌ຍອດນິຍົມຜູ້ຍິງ</td></tr>
+                        <tr class="bg-slate-50/50 hover:bg-orange-50/50"><td class="py-3 font-extrabold text-shoe-dark">EU 39</td><td>US 8.0</td><td class="font-bold text-shoe-coral">24.5 cm</td><td class="text-slate-500">Unisex (ຍິງ/ຊາຍ)</td></tr>
+                        <tr class="hover:bg-orange-50/50"><td class="py-3 font-extrabold text-shoe-dark">EU 40</td><td>US 7.5 (M)</td><td class="font-bold text-shoe-coral">25.0 cm</td><td class="text-slate-500">Unisex (ຍິງ/ຊາຍ)</td></tr>
+                        <tr class="bg-slate-50/50 hover:bg-orange-50/50"><td class="py-3 font-extrabold text-shoe-dark">EU 41</td><td>US 8.0 (M)</td><td class="font-bold text-shoe-coral">26.0 cm</td><td class="text-slate-500">ໄຊສ໌ມາດຕະຖານຜູ້ຊາຍ</td></tr>
+                        <tr class="hover:bg-orange-50/50"><td class="py-3 font-extrabold text-shoe-dark">EU 42</td><td>US 8.5 (M)</td><td class="font-bold text-shoe-coral">26.5 cm</td><td class="text-slate-500">ໄຊສ໌ຍອດນິຍົມຜູ້ຊາຍ</td></tr>
+                        <tr class="bg-slate-50/50 hover:bg-orange-50/50"><td class="py-3 font-extrabold text-shoe-dark">EU 43</td><td>US 9.5 (M)</td><td class="font-bold text-shoe-coral">27.5 cm</td><td class="text-slate-500">ຜູ້ຊາຍຕີນໃຫຍ່</td></tr>
+                        <tr class="hover:bg-orange-50/50"><td class="py-3 font-extrabold text-shoe-dark">EU 44</td><td>US 10.0 (M)</td><td class="font-bold text-shoe-coral">28.0 cm</td><td class="text-slate-500">ຜູ້ຊາຍຕີນໃຫຍ່ພິເສດ</td></tr>
                     </tbody>
                 </table>
             </div>
         </div>
     </section>
 
-    <!-- Skincare Tips Section -->
-    <section id="tips" class="py-16 bg-gradient-to-b from-vaseline-cream to-vaseline-pink/40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-2xl mx-auto mb-12">
-                <span class="text-xs font-bold uppercase tracking-wider text-vaseline-rose">Skincare Routine</span>
-                <h2 class="text-2xl sm:text-3xl font-extrabold text-vaseline-navy mt-1">ເຄັດລັບການບຳລຸງຜິວໃຫ້ໄດ້ຜົນດີທີ່ສຸດ</h2>
-                <p class="text-sm text-slate-500 mt-2">3 ຂັ້ນຕອນງ່າຍໆ ໃນການທາໂລຊັນ Vaseline kik ໃຫ້ຊຶມເຂົ້າສູ່ຜິວໄດ້ຢ່າງເຕັມປະສິດທິພາບ</p>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Tip 1 -->
-                <div class="bg-white rounded-3xl p-7 shadow-card border border-white hover:-translate-y-1 transition-transform">
-                    <div class="w-12 h-12 rounded-2xl bg-vaseline-lightBlue text-vaseline-blue flex items-center justify-center text-xl font-bold mb-5">
-                        <i class="fa-solid fa-shower"></i>
-                    </div>
-                    <span class="text-xs font-bold text-vaseline-rose">ເຄັດລັບທີ 01</span>
-                    <h3 class="text-lg font-bold text-vaseline-navy mt-1 mb-2">ທາທັນທີຫຼັງອາບນ້ຳ 3 ນາທີ</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        ຫຼັງຈາກເຊັດຕົວພໍໝາດໆ ຮູຂຸມຂົນຈະຍັງເປີດຢູ່ ການທາໂລຊັນທັນທີຈະຊ່ວຍກັກເກັບຄວາມຊຸ່ມຊື່ນໄວ້ໃນຜິວໄດ້ດີກວ່າປົກກະຕິເຖິງ 2 ເທົ່າ.
-                    </p>
-                </div>
-
-                <!-- Tip 2 -->
-                <div class="bg-white rounded-3xl p-7 shadow-card border border-white hover:-translate-y-1 transition-transform">
-                    <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-xl font-bold mb-5">
-                        <i class="fa-solid fa-sun"></i>
-                    </div>
-                    <span class="text-xs font-bold text-vaseline-rose">ເຄັດລັບທີ 02</span>
-                    <h3 class="text-lg font-bold text-vaseline-navy mt-1 mb-2">ແຍກສູດກາງເວັນ ແລະ ກາງຄືນ</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        ຕອນເຊົ້າຄວນໃຊ້ສູດທີ່ມີສ່ວນປະສົມປ້ອງກັນແສງແດດ (UV Protection) ສ່ວນກາງຄືນໃຫ້ເນັ້ນສູດຟື້ນບຳລຸງເຂັ້ມຂຸ້ນ ເຊັ່ນ Gluta-Hya Overnight.
-                    </p>
-                </div>
-
-                <!-- Tip 3 -->
-                <div class="bg-white rounded-3xl p-7 shadow-card border border-white hover:-translate-y-1 transition-transform">
-                    <div class="w-12 h-12 rounded-2xl bg-rose-100 text-vaseline-rose flex items-center justify-center text-xl font-bold mb-5">
-                        <i class="fa-solid fa-hand-holding-heart"></i>
-                    </div>
-                    <span class="text-xs font-bold text-vaseline-rose">ເຄັດລັບທີ 03</span>
-                    <h3 class="text-lg font-bold text-vaseline-navy mt-1 mb-2">ເນັ້ນຈຸດທີ່ແຫ້ງກ້ານເປັນພິເສດ</h3>
-                    <p class="text-sm text-slate-600 leading-relaxed">
-                        ບໍລິເວນຂໍ້ສອກ, ຫົວເຂົ່າ ແລະ ຕາຕຸ່ມ ມັກຈະແຫ້ງ ແລະ ໝອງຄ້ຳງ່າຍ ຄວນທາໂລຊັນຊ້ຳອີກຮອບ ແລ້ວນວດເບົາໆ ໃຫ້ເນື້ອຄຣີມຊຶມເຂົ້າຜິວ.
-                    </p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-vaseline-navy text-white pt-14 pb-8">
+    <!-- 7. Footer -->
+    <footer id="footer-contact" class="bg-shoe-dark text-white pt-14 pb-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10">
-                <!-- Col 1: Brand -->
+                <!-- Brand -->
                 <div class="space-y-4">
                     <div class="flex items-center gap-3">
-                        <div class="w-10 h-10 rounded-xl bg-white text-vaseline-navy flex items-center justify-center font-extrabold text-xl">V</div>
-                        <span class="font-extrabold text-xl tracking-tight">Vaseline kik</span>
+                        <div class="w-10 h-10 rounded-xl bg-shoe-coral text-white flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-shoe-prints -rotate-12"></i>
+                        </div>
+                        <span class="font-extrabold text-xl tracking-tight">Kik Shoes</span>
                     </div>
                     <p class="text-xs text-slate-300 leading-relaxed">
-                        ເວັບໄຊແນະນຳຂໍ້ມູນຜະລິດຕະພັນໂລຊັນບຳລຸງຜິວ Vaseline kik ຊ່ວຍໃຫ້ທ່ານເລືອກສູດທີ່ເໝາະສົມກັບສະພາບຜິວໄດ້ຢ່າງໝັ້ນໃຈ.
+                        ຮ້ານເກີບທັນສະໄໝ ຄຸນນະພາບດີ ຄັດສັນເກີບກິລາ, ເກີບແຟຊັ່ນ, ເກີບສຸພາບ ແລະ ເກີບແຕະລຳລອງ ໃສ່ສະບາຍ ທົນທານ ລາຄາເປັນກັນເອງ.
                     </p>
                 </div>
 
-                <!-- Col 2: Quick Links -->
+                <!-- Categories -->
                 <div>
-                    <h4 class="font-bold text-sm mb-4 text-amber-300">ເມນູລັດ</h4>
+                    <h4 class="font-bold text-sm mb-4 text-shoe-coral">ໝວດໝູ່ເກີບ</h4>
                     <ul class="space-y-2.5 text-xs text-slate-300">
-                        <li><a href="#skin-quiz" class="hover:text-white transition-colors">ແບບທົດສອບເລືອກສູດຜິວ</a></li>
-                        <li><a href="#products" class="hover:text-white transition-colors">ໂລຊັນ Vaseline kik ທັງໝົດ</a></li>
-                        <li><a href="#compare" class="hover:text-white transition-colors">ຕາຕະລາງປຽບທຽບສູດ</a></li>
-                        <li><a href="#tips" class="hover:text-white transition-colors">ເຄັດລັບການບຳລຸງຜິວ</a></li>
+                        <li><a href="#products" onclick="filterShoes('sports')" class="hover:text-white transition-colors">ເກີບກິລາ & ເກີບແລ່ນ</a></li>
+                        <li><a href="#products" onclick="filterShoes('fashion')" class="hover:text-white transition-colors">ເກີບຜ້າໃບແຟຊັ່ນ</a></li>
+                        <li><a href="#products" onclick="filterShoes('formal')" class="hover:text-white transition-colors">ເກີບສຸພາບ & ເຮັດວຽກ</a></li>
+                        <li><a href="#products" onclick="filterShoes('sandals')" class="hover:text-white transition-colors">ເກີບແຕະ & ເກີບລຳລອງ</a></li>
                     </ul>
                 </div>
 
-                <!-- Col 3: Popular Formulas -->
+                <!-- Customer Help -->
                 <div>
-                    <h4 class="font-bold text-sm mb-4 text-amber-300">ສູດຍອດນິຍົມ</h4>
+                    <h4 class="font-bold text-sm mb-4 text-shoe-coral">ບໍລິການລູກຄ້າ</h4>
                     <ul class="space-y-2.5 text-xs text-slate-300">
-                        <li><button onclick="openProductModal('uv-pink')" class="hover:text-white transition-colors cursor-pointer">Vaseline kik UV Extra Brightening</button></li>
-                        <li><button onclick="openProductModal('gluta-pink')" class="hover:text-white transition-colors cursor-pointer">Vaseline kik Gluta-Hya Dewy Radiance</button></li>
-                        <li><button onclick="openProductModal('deep-yellow')" class="hover:text-white transition-colors cursor-pointer">Vaseline kik Deep Restore</button></li>
-                        <li><button onclick="openProductModal('aloe-green')" class="hover:text-white transition-colors cursor-pointer">Vaseline kik Aloe Soothe</button></li>
+                        <li><a href="#size-guide" class="hover:text-white transition-colors">ຕາຕະລາງທຽບໄຊສ໌ເກີບ (EU / CM)</a></li>
+                        <li><button onclick="toggleCartDrawer()" class="hover:text-white transition-colors cursor-pointer">ກວດສອບກະຕ່າສິນຄ້າ</button></li>
+                        <li><span>ສາມາດປ່ຽນໄຊສ໌ໄດ້ພາຍໃນ 3 ວັນ</span></li>
+                        <li><span>ບໍລິການຈັດສົ່ງທົ່ວປະເທດລາວ</span></li>
                     </ul>
                 </div>
 
-                <!-- Col 4: Contact -->
+                <!-- Contact Info -->
                 <div>
-                    <h4 class="font-bold text-sm mb-4 text-amber-300">ຕິດຕໍ່ສອບຖາມ & ສັ່ງຊື້</h4>
+                    <h4 class="font-bold text-sm mb-4 text-shoe-coral">ຂໍ້ມູນການຕິດຕໍ່</h4>
                     <ul class="space-y-2.5 text-xs text-slate-300">
                         <li class="flex items-start gap-2.5">
-                            <i class="fa-solid fa-location-dot text-vaseline-rose mt-0.5"></i>
+                            <i class="fa-solid fa-location-dot text-shoe-coral mt-0.5"></i>
                             <span>ບ້ານຄຳແກ້ວ, ເມືອງຫີນບູນ, ແຂວງຄຳມ່ວນ</span>
                         </li>
                         <li class="flex items-center gap-2.5">
-                            <i class="fa-solid fa-phone text-amber-300 text-sm"></i>
-                            <a href="tel:02054347207" class="hover:text-white transition-colors">020 54347207 (54347207)</a>
+                            <i class="fa-solid fa-phone text-amber-400"></i>
+                            <a href="tel:02054347207" class="hover:text-white transition-colors">020 54347207</a>
                         </li>
                         <li class="flex items-center gap-2.5">
                             <i class="fa-brands fa-whatsapp text-emerald-400 text-sm"></i>
-                            <span>+856 20 54347207</span>
+                            <span>WhatsApp: +856 20 54347207</span>
                         </li>
                         <li class="flex items-center gap-2.5">
-                            <i class="fa-brands fa-facebook text-blue-400 text-sm"></i>
-                            <span>Vaseline kik Laos</span>
+                            <i class="fa-solid fa-clock text-sky-400"></i>
+                            <span>ເປີດຮ້ານ: 08:30 - 20:00 ໂມງ</span>
                         </li>
                     </ul>
                 </div>
             </div>
 
-            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400 gap-4">
-                <p>&copy; 2025 Vaseline kik Laos. ສະຫງວນລິຂະສິດ.</p>
+            <div class="pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-400 gap-3">
+                <p>&copy; 2026 Kik Shoes Laos. ສະຫງວນລິຂະສິດ.</p>
                 <p>ບ້ານຄຳແກ້ວ, ເມືອງຫີນບູນ, ແຂວງຄຳມ່ວນ | ໂທ: 020 54347207</p>
             </div>
         </div>
     </footer>
 
-    <!-- Product Details Modal ("ເບິ່ງລາຍລະອຽດ") -->
-    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm transition-opacity">
-        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl border border-slate-100 relative animate-fadeIn">
-            <button onclick="closeProductModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors cursor-pointer z-10" aria-label="ປິດ">
+    <!-- 6. Interactive Product Detail Modal ("ເບິ່ງລາຍລະອຽດ") -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/65 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto shadow-2xl border border-slate-100 relative">
+            <button onclick="closeProductModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition-colors cursor-pointer z-10" aria-label="ປິດ">
                 <i class="fa-solid fa-xmark"></i>
             </button>
-            <div id="modal-content" class="p-6 sm:p-8">
-                <!-- Dynamic Modal Content -->
+            <div id="modal-body" class="p-6 sm:p-8">
+                <!-- Populated dynamically via JS -->
             </div>
         </div>
     </div>
 
-    <!-- Shopping Cart / Inquiry Modal -->
-    <div id="cart-modal" class="fixed inset-0 z-50 hidden justify-end bg-slate-900/60 backdrop-blur-sm">
+    <!-- 8. Slide-out Cart Drawer -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden justify-end bg-slate-900/65 backdrop-blur-xs">
         <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
-            <!-- Cart Header -->
-            <div class="p-6 border-b border-slate-100 flex items-center justify-between bg-vaseline-navy text-white">
+            <!-- Drawer Header -->
+            <div class="p-6 border-b border-slate-100 flex items-center justify-between bg-shoe-dark text-white">
                 <div class="flex items-center gap-2.5">
-                    <i class="fa-solid fa-bag-shopping text-amber-300"></i>
-                    <h3 class="font-bold text-lg">ລາຍການສິນຄ້າທີ່ສົນໃຈ</h3>
+                    <i class="fa-solid fa-bag-shopping text-shoe-coral text-lg"></i>
+                    <h3 class="font-bold text-lg">ກະຕ່າສັ່ງຊື້ເກີບ</h3>
                 </div>
-                <button onclick="toggleCartModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors cursor-pointer">
+                <button onclick="toggleCartDrawer()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition-colors cursor-pointer">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
             <!-- Cart Items List -->
             <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
-                <!-- Populated dynamically -->
+                <!-- Rendered via JS -->
             </div>
 
             <!-- Cart Footer & Order Summary -->
-            <div id="cart-footer" class="p-6 border-t border-slate-100 bg-slate-50 space-y-4">
+            <div class="p-6 border-t border-slate-200 bg-slate-50 space-y-4">
                 <div class="flex justify-between items-center">
-                    <span class="text-sm text-slate-600 font-medium">ລວມມູນຄ່າທັງໝົດ:</span>
-                    <span id="cart-total-price" class="text-xl font-extrabold text-vaseline-navy">0 ກີບ</span>
+                    <span class="text-sm font-semibold text-slate-600">ຍອດລວມທັງໝົດ:</span>
+                    <span id="cart-total-price" class="text-2xl font-extrabold text-shoe-coral">0 ກີບ</span>
                 </div>
-                
-                <div class="space-y-2">
-                    <input type="text" id="customer-name" placeholder="ຊື່ ແລະ ເບີໂທ/WhatsApp ຂອງທ່ານ..." class="w-full px-4 py-2.5 text-sm bg-white border border-slate-200 rounded-xl outline-none focus:border-vaseline-navy">
+
+                <div>
+                    <input type="text" id="customer-contact" placeholder="ປ້ອນຊື່ ແລະ ເບີໂທ/WhatsApp ຂອງຜູ້ສັ່ງຊື້..." 
+                        class="w-full px-4 py-2.5 text-sm bg-white border border-slate-200 rounded-xl outline-none focus:border-shoe-coral">
                 </div>
 
                 <div class="grid grid-cols-2 gap-2.5">
-                    <button onclick="copyOrderSummary()" class="py-3 px-4 rounded-xl border border-vaseline-navy text-vaseline-navy font-semibold text-xs hover:bg-vaseline-navy/5 transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+                    <button onclick="copyOrderSummary()" class="py-3 px-4 rounded-xl border-2 border-shoe-dark text-shoe-dark font-bold text-xs hover:bg-slate-100 transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
                         <i class="fa-regular fa-copy"></i>
-                        <span>ກັອບປີ້ລາຍການ</span>
+                        <span>ກັອບປີ້ລາຍການສັ່ງຊື້</span>
                     </button>
-                    <button onclick="submitOrderInquiry()" class="py-3 px-4 rounded-xl bg-vaseline-navy text-white font-semibold text-xs hover:bg-vaseline-blue transition-colors flex items-center justify-center gap-1.5 shadow-md cursor-pointer">
+                    <button onclick="confirmShoeOrder()" class="py-3 px-4 rounded-xl bg-shoe-coral hover:bg-shoe-coralHover text-white font-bold text-xs transition-colors flex items-center justify-center gap-1.5 shadow-md cursor-pointer">
                         <i class="fa-solid fa-paper-plane"></i>
                         <span>ຢືນຢັນສັ່ງຊື້</span>
                     </button>
@@ -549,214 +492,222 @@
 
     <!-- JavaScript Application Logic -->
     <script>
-        // Product Database (6 Popular Vaseline kik Body Lotions in Lao)
-        const products = [
+        // 5. Curated 8 Shoe Products Database (Lao Language)
+        const shoesData = [
             {
-                id: 'uv-pink',
-                name: 'Vaseline kik Healthy Bright UV Extra Brightening',
-                laoTitle: 'ສູດສີບົວ - ຜິວກະຈ່າງໃສ & ປົກປ້ອງແສງແດດ',
-                shortDesc: 'ໂລຊັນບຳລຸງຜິວກາຍ Vaseline kik ເພື່ອຜິວດູກະຈ່າງໃສຂຶ້ນ ພ້ອມປົກປ້ອງຜິວຈາກແສງແດດ UVA/UVB.',
-                fullDesc: 'ຟື້ນບຳລຸງຜິວໝອງຄ້ຳໃຫ້ກັບມາດູກະຈ່າງໃສສະໝ່ຳສະເໝີດ້ວຍ ວິຕາມິນ B3 ເຂັ້ມຂຸ້ນ 10 ເທົ່າ ຜະສານ Micro-droplets ຂອງວາສະລີນເຈລລີ່ ຊ່ວຍລັອກຄວາມຊຸ່ມຊື່ນລ້ຳລຶກ ແລະ ມີ Triple Sunscreens ປົກປ້ອງຜິວຈາກແສງແດດ.',
-                ingredients: ['Active Niacinamide (ວິຕາມິນ B3)', 'Triple Sunscreens (UVA/UVB)', 'Vaseline Jelly Micro-droplets'],
-                benefits: ['ຜິວດູກະຈ່າງໃສຂຶ້ນພາຍໃນ 2 ອາທິດ', 'ປົກປ້ອງຜິວຈາກລັງສີ UV ໃນຊີວິດປະຈຳວັນ', 'ເນື້ອໂລຊັນຊຶມໄວ ບໍ່ໜຽວເໜິະໜະ'],
-                texture: 'ໂລຊັນເນື້ອບາງເບົາ ຊຶມໄວ',
-                bestFor: 'ຜິວໝອງຄ້ຳ, ຜິວສີບໍ່ສະໝ່ຳສະເໝີ, ຜູ້ທີ່ອອກແດດເປັນປະຈຳ',
-                concerns: ['dull', 'sun'],
-                price: 78000,
-                size: '350 ml',
-                rating: 4.9,
-                reviews: 328,
-                badge: 'ຍອດນິຍົມຕະຫຼອດການ',
-                theme: {
-                    bg: 'from-pink-50 to-rose-100/80',
-                    bottlePrimary: '#F9A8D4',
-                    bottleSecondary: '#F472B6',
-                    cap: '#003057',
-                    accentText: 'text-rose-600',
-                    badgeBg: 'bg-rose-100 text-rose-700'
-                }
-            },
-            {
-                id: 'deep-yellow',
-                name: 'Vaseline kik Intensive Care Deep Restore',
-                laoTitle: 'ສູດສີເຫຼືອງ - ຟື້ນບຳລຸງຜິວແຫ້ງກ້ານລ້ຳລຶກ',
-                shortDesc: 'ເຕີມຄວາມຊຸ່ມຊື່ນຢ່າງລ້ຳລຶກໃຫ້ຜິວແຫ້ງກ້ານ ກັບມານຽນນຸ່ມຊຸ່ມຊື່ນຍາວນານ 24 ຊົ່ວໂມງ.',
-                fullDesc: 'ສູດຄລາສສິກທີ່ອຸດົມໄປດ້ວຍສານສະກັດຈາກເຂົ້າໂອດບໍລິສຸດ (Pure Oat Extract) ແລະ Stratys-3 ທີ່ຊ່ວຍສົ່ງຜ່ານຄວາມຊຸ່ມຊື່ນເຂົ້າສູ່ຊັ້ນຜິວຢ່າງລ້ຳລຶກ ແກ້ໄຂບັນຫາຜິວແຫ້ງແຕກ ເປັນຂຸຍ ໃຫ້ກັບມານຸ່ມນວນ.',
-                ingredients: ['Pure Oat Extract (ສານສະກັດເຂົ້າໂອດ)', 'Vaseline Jelly', 'Multi-Layer Moisture Complex'],
-                benefits: ['ຟື້ນບຳລຸງຜິວແຫ້ງກ້ານໃຫ້ນຸ່ມຊຸ່ມຊື່ນທັນທີ', 'ກັກເກັບຄວາມຊຸ່ມຊື່ນໄດ້ຍາວນານ 24 ຊມ.', 'ເໝາະສຳລັບຜູ້ທີ່ຢູ່ໃນຫ້ອງແອເປັນປະຈຳ'],
-                texture: 'ໂລຊັນເນື້ອເຂັ້ມຂຸ້ນ ນຸ່ມນວນ',
-                bestFor: 'ຜິວແຫ້ງຫຼາຍ, ຜິວແຫ້ງກ້ານ, ຜິວຂາດນ້ຳ',
-                concerns: ['dry', 'dehydrated'],
-                price: 75000,
-                size: '350 ml',
-                rating: 4.8,
-                reviews: 245,
-                badge: 'ແນະນຳສຳລັບຜິວແຫ້ງ',
-                theme: {
-                    bg: 'from-amber-50 to-yellow-100/80',
-                    bottlePrimary: '#FDE68A',
-                    bottleSecondary: '#F59E0B',
-                    cap: '#003057',
-                    accentText: 'text-amber-700',
-                    badgeBg: 'bg-amber-100 text-amber-800'
-                }
-            },
-            {
-                id: 'aloe-green',
-                name: 'Vaseline kik Intensive Care Aloe Soothe',
-                laoTitle: 'ສູດສີຂຽວ - ວ່ານຫາງຈระເຂ້ ໃຫ້ຄວາມສົດຊື່ນ',
-                shortDesc: 'ປອບປະໂລມຜິວດ້ວຍວ່ານຫາງຈระເຂ້ບໍລິສຸດ 100% ເຢັນສະບາຍຜິວ ບໍ່ໜຽວເໜິະໜະ.',
-                fullDesc: 'ໂລຊັນບຳລຸງຜິວສູດວ່ານຫາງຈระເຂ້ບໍລິສຸດ ຊ່ວຍປອບປະໂລມຜິວທີ່ແຫ້ງກ້ານ ຫຼື ຜິວທີ່ຜ່ານການຖືກແສງແດດ ໃຫ້ກັບມາສົດຊື່ນ ຊຸ່ມຊື່ນ ແລະ ເຢັນສະບາຍຜິວ ພ້ອມກິ່ນຫອມອ່ອນໆ ແບບທຳມະຊາດ.',
-                ingredients: ['100% Pure Aloe Vera Extract', 'Vaseline Jelly Micro-droplets', 'Glycerin'],
-                benefits: ['ປອບປະໂລມຜິວທີ່ໄໝ້ແດດ ຫຼື ລະຄາຍເຄືອງ', 'ເຕີມນ້ຳໃຫ້ຜິວສົດຊື່ນທັນທີທີ່ທາ', 'ເນື້ອບາງເບົາທີ່ສຸດ ສະບາຍຜິວໃນອາກາດຮ້ອນ'],
-                texture: 'ໂລຊັນເຈລບາງເບົາ ເຢັນສົດຊື່ນ',
-                bestFor: 'ຜິວຂາດຄວາມຊຸ່ມຊື່ນ, ຜິວຫຼັງອອກແດດ, ຜິວທຳມະດາ-ຜິວມັນ',
-                concerns: ['dehydrated', 'sun'],
-                price: 75000,
-                size: '350 ml',
-                rating: 4.8,
-                reviews: 198,
-                badge: 'ສົດຊື່ນສະບາຍຜິວ',
-                theme: {
-                    bg: 'from-emerald-50 to-green-100/80',
-                    bottlePrimary: '#A7F3D0',
-                    bottleSecondary: '#10B981',
-                    cap: '#003057',
-                    accentText: 'text-emerald-700',
-                    badgeBg: 'bg-emerald-100 text-emerald-800'
-                }
-            },
-            {
-                id: 'gluta-pink',
-                name: 'Vaseline kik Gluta-Hya Dewy Radiance',
-                laoTitle: 'ສູດກລູຕ້າໄຮຢາ ສີບົວ - ຜິວฉ่ำໂກລ ກະຈ່າງໃສ',
-                shortDesc: 'ເຊຣັມເບີສໂລຊັນ ປະສິດທິພາບເໜືອກວ່າວິຕາມິນຊີ 10 ເທົ່າ ເພື່ອຜິວฉ่ำໂກລເປັນປະກາຍ.',
-                fullDesc: 'ນະວັດຕະກຳເຊຣັມເບີສໂລຊັນທີ່ແຕກຕົວເປັນນ້ຳທັນທີທີ່ສຳຜັດຜິວ ຜະສານ ກລູຕ້າໂກລ (GlutaGlow) ແລະ ໄຮຢາລູຣອນ (Hyaluron) 10X ຊ່ວຍໃຫ້ຜິວດູກະຈ່າງໃສฉ่ำໂກລ ຊຸ່ມຊື່ນອີ່ມນ້ຳ.',
-                ingredients: ['GlutaGlow Technology (10X ກວ່າວິຕາມິນ C)', '10X Hyaluron', '10X Active Niacinamide'],
-                benefits: ['ປັບຜິວໃຫ້ດູກະຈ່າງໃສฉ่ำໂກລພາຍໃນ 5 ວັນ', 'ແຕກຕົວເປັນນ້ຳ ຊຶມເລິກທັນທີ ບໍ່ໜຽວເລີຍ', 'ເຕີມນ້ຳໃຫ້ຜິວອີ່ມຟູ ເບິ່ງສຸຂະພາບດີ'],
-                texture: 'ເຊຣັມເບີສ ແຕກຕົວເປັນນ້ຳ',
-                bestFor: 'ຜິວໝອງຄ້ຳ, ຜິວຂາດນ້ຳ, ຜູ້ທີ່ຕ້ອງການຜິວฉ่ำໂກລ',
-                concerns: ['dull', 'dehydrated'],
-                price: 95000,
-                size: '300 ml',
-                rating: 5.0,
-                reviews: 412,
+                id: 'airstride-pro',
+                name: 'Kik AirStride Pro Running',
+                category: 'sports',
+                categoryLabel: 'ເກີບກິລາ & ແລ່ນ',
+                shortDesc: 'ເກີບແລ່ນນ້ຳໜັກເບົາພິເສດ ພື້ນຮອງຮັບແຮງກະແທກ Air Cushion ລະບາຍອາກາດໄດ້ດີ ບໍ່ອັບຊື້ນ.',
+                fullDesc: 'ອອກແບບມາເພື່ອການແລ່ນ ແລະ ອອກກຳລັງກາຍໂດຍສະເພາະ ດ້ວຍໜ້າຜ້າຕາໜ່າງ Flyknit ລະບາຍຄວາມຮ້ອນໄດ້ໄວ ຜະສານພື້ນໂຟມນຸ່ມເດັ້ງ ແລະ Air Cushion ຊ່ວຍຫຼຸດແຮງກະແທກທີ່ຫົວເຂົ່າ ແລະ ຂໍ້ຕີນ.',
+                material: 'ຜ້າຕາໜ່າງ Flyknit ລະບາຍອາກາດ + ພື້ນຢາງ EVA & Air Cushion',
+                comfortRating: 4.9,
+                reviews: 214,
+                price: 380000,
+                sizes: [38, 39, 40, 41, 42, 43, 44],
+                colors: [
+                    { name: 'ດຳ-ສົ້ມ (Black/Coral)', hex: '#1E293B', accent: '#F97316' },
+                    { name: 'ຂາວ-ຟ້າ (White/Blue)', hex: '#F1F5F9', accent: '#2563EB' },
+                    { name: 'ເທົາ-ຂຽວ (Grey/Mint)', hex: '#64748B', accent: '#10B981' }
+                ],
                 badge: 'ຂາຍດີອັນດັບ 1',
-                theme: {
-                    bg: 'from-rose-50 to-pink-200/70',
-                    bottlePrimary: '#F472B6',
-                    bottleSecondary: '#DB2777',
-                    cap: '#D4AF37',
-                    accentText: 'text-pink-700',
-                    badgeBg: 'bg-pink-100 text-pink-800'
-                }
+                type: 'sneaker',
+                image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=800&q=80',
+                themeBg: 'from-orange-50 to-slate-100'
             },
             {
-                id: 'gluta-overnight',
-                name: 'Vaseline kik Gluta-Hya Overnight Radiance Repair',
-                laoTitle: 'ສູດກລູຕ້າໄຮຢາ ສີຟ້າ/ມ່ວງ - ຟື້ນບຳລຸງກາງຄືນ',
-                shortDesc: 'ຟື້ນບຳລຸງຜິວເຂັ້ມຂຸ້ນຂ້າມຄືນ ທຽບເທົ່າມາສ໌ກໜ້າ 10 ແຜ່ນ ຕື່ນມາພ້ອມຜິວອີ່ມຟູ.',
-                fullDesc: 'ສູດສະເພາະສຳລັບການບຳລຸງຍາມກາງຄືນ ດ້ວຍ Amino Peptide Complex ຜະສານກັບ GlutaGlow ແລະ Hyaluron ຊ່ວຍຟື້ນຟູຜິວທີ່ອ່ອນລ້າ ແລະ ແຫ້ງເສຍໃນຂະນະທີ່ນອນຫຼັບ ໃຫ້ຕື່ນມາພ້ອມຜິວນຸ່ມຟູ ກະຈ່າງໃສ.',
-                ingredients: ['Amino Peptide Complex', 'GlutaGlow Technology', '10X Hyaluron'],
-                benefits: ['ຟື້ນບຳລຸງຜິວເຂັ້ມຂຸ້ນໃນຂະນະນອນຫຼັບ', 'ເສີມເກາະປ້ອງກັນຄວາມຊຸ່ມຊື່ນໃຫ້ຜິວ', 'ຕື່ນມາພ້ອມຜິວນຸ່ມເດັ້ງ ອີ່ມນ້ຳ ກະຈ່າງໃສ'],
-                texture: 'ເຊຣັມເບີສເຂັ້ມຂຸ້ນ ຊຶມໄວ',
-                bestFor: 'ຜິວອ່ອນລ້າ, ຜິວແຫ້ງຂາດການບຳລຸງ, ໃຊ້ກ່ອນນອນ',
-                concerns: ['dry', 'dull', 'dehydrated'],
-                price: 98000,
-                size: '300 ml',
-                rating: 4.9,
-                reviews: 289,
-                badge: 'ສູດບຳລຸງກາງຄືນ',
-                theme: {
-                    bg: 'from-indigo-50 to-purple-100/80',
-                    bottlePrimary: '#A5B4FC',
-                    bottleSecondary: '#6366F1',
-                    cap: '#D4AF37',
-                    accentText: 'text-indigo-700',
-                    badgeBg: 'bg-indigo-100 text-indigo-800'
-                }
+                id: 'urban-classic-white',
+                name: 'Kik Urban Classic White Sneaker',
+                category: 'fashion',
+                categoryLabel: 'ເກີບແຟຊັ່ນ',
+                shortDesc: 'ເກີບຜ້າໃບສີຂາວສະໄຕລ໌ມິນິມໍ ແມັດຊ໌ໄດ້ກັບທຸກຊຸດ ທັງຊຸດນັກສຶກສາ ແລະ ຊຸດທ່ຽວ.',
+                fullDesc: 'ເກີບຜ້າໃບແຟຊັ່ນຊົງຄລາສສິກທີ່ທຸກຄົນຕ້ອງມີ ຜະລິດຈາກໜັງ PU ນຸ່ມພຣີມຽມ ເຊັດທຳຄວາມສະອາດງ່າຍ ພື້ນຢາງກັນລື່ນແຂງແຮງ ເສີມສົ້ນສູງ 3 cm ຊ່ວຍໃຫ້ຂາເບິ່ງຮຽວຍາວ.',
+                material: 'ໜັງ PU ນຸ່ມເກຣດພຣີມຽມ + ພື້ນຢາງພາລາກັນລື່ນ',
+                comfortRating: 4.8,
+                reviews: 310,
+                price: 290000,
+                sizes: [36, 37, 38, 39, 40, 41, 42],
+                colors: [
+                    { name: 'ຂາວລ້ວນ (Pure White)', hex: '#FFFFFF', accent: '#CBD5E1' },
+                    { name: 'ຂາວ-ສົ້ມ (White/Coral)', hex: '#F8FAFC', accent: '#F97316' },
+                    { name: 'ຂາວ-ດຳ (Panda)', hex: '#F1F5F9', accent: '#0F172A' }
+                ],
+                badge: 'ແຟຊັ່ນຍອດນິຍົມ',
+                type: 'casual',
+                image: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=800&q=80',
+                themeBg: 'from-indigo-50 to-slate-100'
             },
             {
-                id: 'cocoa-radiant',
-                name: 'Vaseline kik Intensive Care Cocoa Radiant',
-                laoTitle: 'ສູດໂກໂກ້ - ຜິວນຽນນຸ່ມຊຸ່ມຊື່ນ ເປັ່ງປະກາຍ',
-                shortDesc: 'ອຸດົມດ້ວຍໂກໂກ້ບັດເຕີ້ບໍລິສຸດ 100% ມອບຜິວນຽນນຸ່ມ ຊຸ່ມຊື່ນ ພ້ອມກິ່ນຫອມລະມຸນ.',
-                fullDesc: 'ໂລຊັນບຳລຸງຜິວທີ່ຜະສານຄຸນຄ່າຈາກ Pure Cocoa Butter ແລະ Vaseline Jelly ຊ່ວຍຟື້ນບຳລຸງຜິວທີ່ແຫ້ງກ້ານ ແລະ ໝອງຄ້ຳໃຫ້ກັບມານຽນນຸ່ມ ເປັ່ງປະກາຍສຸຂະພາບດີ ພ້ອມກິ່ນຫອມຫວານລະມຸນຂອງໂກໂກ້.',
-                ingredients: ['100% Pure Cocoa Butter', 'Shea Butter', 'Vaseline Jelly Micro-droplets'],
-                benefits: ['ເພີ່ມຄວາມນຽນນຸ່ມ ແລະ ຄວາມເງົາງາມໃຫ້ຜິວ', 'ຟື້ນຟູຜິວແຫ້ງແຕກໃຫ້ກັບມາຊຸ່ມຊື່ນ', 'ກິ່ນຫອມໂກໂກ້ອົບອຸ່ນ ຕິດຜິວຍາວນານ'],
-                texture: 'ໂລຊັນເນື້ອຄຣີມນຸ່ມ ຫອມລະມຸນ',
-                bestFor: 'ຜິວແຫ້ງຫຼາຍ, ຜິວຂາດຄວາມເງົາງາມ, ຜູ້ທີ່ມັກກິ່ນຫອມຫວານ',
-                concerns: ['dry', 'dull'],
-                price: 82000,
-                size: '350 ml',
-                rating: 4.8,
-                reviews: 176,
-                badge: 'ກິ່ນຫອມລະມຸນ',
-                theme: {
-                    bg: 'from-orange-50 to-amber-100/70',
-                    bottlePrimary: '#D6A87C',
-                    bottleSecondary: '#9C6644',
-                    cap: '#4A2C18',
-                    accentText: 'text-amber-900',
-                    badgeBg: 'bg-orange-100 text-amber-900'
-                }
+                id: 'executive-oxford',
+                name: 'Kik Executive Comfort Oxford',
+                category: 'formal',
+                categoryLabel: 'ເກີບສຸພາບ/ເຮັດວຽກ',
+                shortDesc: 'ເກີບໜັງສຸພາບສຳລັບເຮັດວຽກ ແລະ ອອກງານ ຊົງສວຍ ໜັງນຸ່ມບໍ່ກັດຕີນ ໃສ່ຢືນໄດ້ໝົດມື້.',
+                fullDesc: 'ເກີບໜັງແຟຊັ່ນສຸພາບດີໄຊທັນສະໄໝ ຕັດຫຍິບຢ່າງປານີດ ພາຍໃນບຸແຜ່ນຮອງຕີນ Memory Foam ຊ່ວຍໃຫ້ໃສ່ສະບາຍບໍ່ເມື່ອຍຕີນ ເໝາະສຳລັບພະນັກງານຫ້ອງການ, ຄູ-ອາຈານ ແລະ ງານພິທີການ.',
+                material: 'ໜັງ Microfiber ນຸ່ມເງົາງາມ + ພື້ນຢາງຍືດຢຸ່ນສູງ',
+                comfortRating: 4.8,
+                reviews: 142,
+                price: 420000,
+                sizes: [39, 40, 41, 42, 43, 44],
+                colors: [
+                    { name: 'ດຳເງົາ (Classic Black)', hex: '#0F172A', accent: '#334155' },
+                    { name: 'ນ້ຳຕານເຂັ້ມ (Dark Brown)', hex: '#78350F', accent: '#B45309' }
+                ],
+                badge: 'ສຸພາບ & ຫຼູຫຼາ',
+                type: 'formal',
+                image: 'https://images.unsplash.com/photo-1614252235316-8c857d38b5f4?auto=format&fit=crop&w=800&q=80',
+                themeBg: 'from-amber-50 to-stone-100'
+            },
+            {
+                id: 'cloudslide-recovery',
+                name: 'Kik CloudSlide Soft Sandal',
+                category: 'sandals',
+                categoryLabel: 'ເກີບແຕະ & ລຳລອງ',
+                shortDesc: 'ເກີບແຕະພື້ນໜານຸ່ມຄືຢຽບເມກ ກັນນ້ຳ 100% ໃສ່ສະບາຍທັງໃນບ້ານ ແລະ ອອກນອກບ້ານ.',
+                fullDesc: 'ເກີບແຕະລຳລອງຜະລິດຈາກວັດສະດຸ EVA ຊະນິດພິເສດ ນ້ຳໜັກເບົາຫວິວ ພື້ນໜາ 4 cm ຮອງຮັບອຸ້ງຕີນໄດ້ຢ່າງດີເຍ້ຽມ ກັນນ້ຳ ແຫ້ງໄວ ແລະ ມີດອກຢາງກັນລື່ນ.',
+                material: 'EVA Foam ຄວາມໜາແໜ້ນສູງ ນຸ່ມຍືດຢຸ່ນ',
+                comfortRating: 4.9,
+                reviews: 278,
+                price: 120000,
+                sizes: [36, 37, 38, 39, 40, 41, 42, 43],
+                colors: [
+                    { name: 'ສີຄຣີມ (Cream Beige)', hex: '#FEF3C7', accent: '#D97706' },
+                    { name: 'ສີດຳ (Matte Black)', hex: '#1E293B', accent: '#475569' },
+                    { name: 'ສີສົ້ມພາສເທວ (Peach)', hex: '#FFEDD5', accent: '#F97316' }
+                ],
+                badge: 'ນຸ່ມສະບາຍສຸດໆ',
+                type: 'sandal',
+                image: 'https://images.unsplash.com/photo-1603487742131-4160ec999306?auto=format&fit=crop&w=800&q=80',
+                themeBg: 'from-emerald-50 to-teal-50'
+            },
+            {
+                id: 'street-chunky-x',
+                name: 'Kik Street Chunky Retro',
+                category: 'fashion',
+                categoryLabel: 'ເກີບແຟຊັ່ນ',
+                shortDesc: 'ເກີບຜ້າໃບຊົງ Chunky ສະໄຕລ໌ເກົາຫຼີ ເສີມສົ້ນສູງ 4.5 cm ໃສ່ແລ້ວເທ່ ໂດດເດັ່ນທຸກມຸມມອງ.',
+                fullDesc: 'ເກີບແຟຊັ່ນສະໄຕລ໌ Streetwear ໂທນສີທັນສະໄໝ ປະສົມປະສານລະຫວ່າງໜັງກັບຜ້າຕາໜ່າງ ພື້ນໜານຸ່ມນ້ຳໜັກເບົາ ບໍ່ໜັກຕີນ ເໝາະກັບໄວໜຸ່ມທີ່ມັກການແຕ່ງຕົວ.',
+                material: 'ໜັງ Suede ສັງເຄາະ + ຜ້າຕາໜ່າງ + ພື້ນ Phylon ເບົາ',
+                comfortRating: 4.7,
+                reviews: 185,
+                price: 350000,
+                sizes: [36, 37, 38, 39, 40, 41, 42],
+                colors: [
+                    { name: 'ຂາວ-ເບຈ (White/Beige)', hex: '#F5F5F4', accent: '#D6D3D1' },
+                    { name: 'ຟ້າ-ຂາວ (Indigo/White)', hex: '#4F46E5', accent: '#E0E7FF' }
+                ],
+                badge: 'ສະໄຕລ໌ເກົາຫຼີ',
+                type: 'casual',
+                image: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=800&q=80',
+                themeBg: 'from-purple-50 to-indigo-100/70'
+            },
+            {
+                id: 'flexcourt-trainer',
+                name: 'Kik FlexCourt Indoor & Gym',
+                category: 'sports',
+                categoryLabel: 'ເກີບກິລາ & ແລ່ນ',
+                shortDesc: 'ເກີບກິລາອະເນກປະສົງ ເໝາະສຳລັບຕີບານສົ່ງ, ແບດມິນຕັນ ແລະ ເຂົ້າຟິດເນສ ຢຶດເກາະພື້ນດີ.',
+                fullDesc: 'ພື້ນຢາງດິບ (Gum Rubber) ອອກແບບລາຍດອກຢາງພິເສດຊ່ວຍຢຶດເກາະພື້ນສະໜາມໄດ້ຢ່າງໝັ້ນຄົງ ປ້ອງກັນຂໍ້ຕີນພິກ ພ້ອມໂຄງສ້າງກະຊັບຮູບຕີນ.',
+                material: 'ໜັງສັງເຄາະເສີມຄວາມແຂງແຮງ + ພື້ນຢາງ Gum Sole ກັນລື່ນ',
+                comfortRating: 4.8,
+                reviews: 164,
+                price: 360000,
+                sizes: [38, 39, 40, 41, 42, 43, 44],
+                colors: [
+                    { name: 'ຟ້າເຂັ້ມ-ສົ້ມ (Navy/Orange)', hex: '#1E3A8A', accent: '#F97316' },
+                    { name: 'ຂາວ-ແດງ (White/Red)', hex: '#F8FAFC', accent: '#EF4444' }
+                ],
+                badge: 'ສາຍກິລາຫ້າມພາດ',
+                type: 'sneaker',
+                image: 'https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?auto=format&fit=crop&w=800&q=80',
+                themeBg: 'from-sky-50 to-blue-100/70'
+            },
+            {
+                id: 'lady-loafer-chic',
+                name: 'Kik Chic Penny Loafer',
+                category: 'formal',
+                categoryLabel: 'ເກີບສຸພາບ/ເຮັດວຽກ',
+                shortDesc: 'ເກີບຄັດຊູສຸພາບສຳລັບຜູ້ຍິງ ຊົງໂລຟເຟີ ສວມໃສ່ງ່າຍ ໜັງນຸ່ມບໍ່ກັດສົ້ນ ເໝາະກັບຊຸດເຮັດວຽກ.',
+                fullDesc: 'ເກີບຄັດຊູແຟຊັ່ນສຸພາບ ອອກແບບມາໃຫ້ສວມໃສ່ສະດວກສະບາຍ ພາຍໃນບຸຟອງນ້ຳນຸ່ມຮອບຂໍ້ຕີນ ຫຼຸດການສຽດສີ ໃສ່ໄປເຮັດວຽກ ຫຼື ໄປຮຽນກໍດູດີມີສະເໜ່.',
+                material: 'ໜັງ PU ນຸ່ມພິເສດ + ພື້ນຢາງກັນລື່ນ',
+                comfortRating: 4.9,
+                reviews: 196,
+                price: 260000,
+                sizes: [36, 37, 38, 39, 40],
+                colors: [
+                    { name: 'ສີດຳ (Classic Black)', hex: '#18181B', accent: '#D4AF37' },
+                    { name: 'ສີຄຣີມ (Ivory Cream)', hex: '#FEFCE8', accent: '#CA8A04' }
+                ],
+                badge: 'ໃສ່ສະບາຍບໍ່ກັດຕີນ',
+                type: 'formal',
+                image: 'https://images.unsplash.com/photo-1543163521-1bf539c55dd2?auto=format&fit=crop&w=800&q=80',
+                themeBg: 'from-rose-50 to-amber-50'
+            },
+            {
+                id: 'trek-sport-sandal',
+                name: 'Kik Adventure Strap Sandal',
+                category: 'sandals',
+                categoryLabel: 'ເກີບແຕະ & ລຳລອງ',
+                shortDesc: 'ເກີບແຕະຮັດສົ້ນສາຍປັບໄດ້ ລຸຍນ້ຳ ລຸຍຝົນໄດ້ສະບາຍ ພື້ນໜາທົນທານ ໃສ່ທ່ຽວທຳມະຊາດ.',
+                fullDesc: 'ເກີບແຕະລັດສົ້ນສະໄຕລ໌ Outdoor ສາຍຜ້າไນລອນແຫ້ງໄວ ປັບຄວາມກະຊັບໄດ້ 3 ຈຸດ ພື້ນຢາງໜາທົນທານຕໍ່ທຸກສະພາບຜິວ ໃສ່ທ່ຽວນ້ຳຕົກຕາດ ຫຼື ຍ່າງທາງໄກໄດ້ສະບາຍ.',
+                material: 'ສາຍຜ້າໄນລອນທົນທານ + ພື້ນຢາງກັນລື່ນ',
+                comfortRating: 4.8,
+                reviews: 153,
+                price: 220000,
+                sizes: [37, 38, 39, 40, 41, 42, 43],
+                colors: [
+                    { name: 'ດຳ-ເທົາ (Black/Grey)', hex: '#1E293B', accent: '#94A3B8' },
+                    { name: 'ຂຽວຂີ້ມ້າ (Olive Green)', hex: '#3F6212', accent: '#A3E635' }
+                ],
+                badge: 'ລຸຍໄດ້ທຸກສະຖານທີ່',
+                type: 'sandal',
+                image: 'https://images.unsplash.com/photo-1562273138-f46be4ebdf33?auto=format&fit=crop&w=800&q=80',
+                themeBg: 'from-lime-50 to-emerald-100/60'
             }
         ];
 
-        // State Management
+        // App State
         let cart = [];
-        let currentConcern = 'all';
-        let currentSearch = '';
+        let activeCategory = 'all';
+        let searchQuery = '';
+        let selectedModalSize = null;
+        let selectedModalColor = null;
 
-        // Format Currency in Lao Kip (LAK)
+        // Format Currency in Lao Kip
         function formatLAK(amount) {
             return amount.toLocaleString('en-US') + ' ກີບ';
         }
 
-        // Generate Dynamic SVG Bottle Graphic for each product
-        function generateBottleSVG(product, sizeClass = "w-32 h-40") {
-            const { bottlePrimary, bottleSecondary, cap } = product.theme;
-            const gradId = `grad-${product.id}`;
+        // Generate Real Photographic Shoe Image with Reliable Fallback
+        function renderShoeImage(shoe, imgClass = "w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-110") {
+            const fallbackText = encodeURIComponent(shoe.name);
             return `
-                <svg class="${sizeClass} drop-shadow-md transition-transform duration-300 group-hover:scale-105" viewBox="0 0 160 210" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="65" y="10" width="30" height="12" rx="3" fill="${cap}"/>
-                    <path d="M72 10V5C72 3.5 73.5 2 76 2H98C100.5 2 102 3.5 102 6V8H84V10H72Z" fill="${cap}"/>
-                    <rect x="68" y="22" width="24" height="10" fill="${bottlePrimary}"/>
-                    <path d="M48 44C48 36 58 32 68 32H92C102 32 112 36 112 44L117 178C118 189 110 198 99 198H61C50 198 42 189 43 178L48 44Z" fill="url(#${gradId})"/>
-                    <path d="M55 47C55 43 58 40 62 40H66C63 78 62 138 64 186H58C54 186 52 182 52 176L55 47Z" fill="white" fill-opacity="0.4"/>
-                    <path d="M63 62C63 59 71 56 80 56C89 56 97 59 97 62V74C97 82 80 88 80 88C80 88 63 82 63 74V62Z" fill="#003057"/>
-                    <text x="80" y="74" text-anchor="middle" fill="white" font-size="6.2" font-weight="bold" font-family="sans-serif">Vaseline kik</text>
-                    <rect x="56" y="100" width="48" height="3" rx="1.5" fill="white" fill-opacity="0.6"/>
-                    <rect x="62" y="108" width="36" height="3" rx="1.5" fill="white" fill-opacity="0.4"/>
-                    <circle cx="80" cy="145" r="14" fill="white" fill-opacity="0.25"/>
-                    <defs>
-                        <linearGradient id="${gradId}" x1="43" y1="32" x2="117" y2="198" gradientUnits="userSpaceOnUse">
-                            <stop stop-color="${bottlePrimary}"/>
-                            <stop offset="1" stop-color="${bottleSecondary}"/>
-                        </linearGradient>
-                    </defs>
-                </svg>
+                <img src="${shoe.image}" 
+                     alt="${shoe.name}" 
+                     loading="lazy"
+                     onerror="this.onerror=null; this.src='https://placehold.co/600x450/1E293B/F97316?text=${fallbackText}';"
+                     class="${imgClass}">
             `;
         }
 
         // Render Product Cards
-        function renderProducts() {
+        function renderShoesGrid() {
             const grid = document.getElementById('products-grid');
             const emptyState = document.getElementById('empty-state');
-            const countLabel = document.getElementById('product-count-label');
+            const countEl = document.getElementById('product-count');
 
-            const filtered = products.filter(p => {
-                const matchesConcern = currentConcern === 'all' || p.concerns.includes(currentConcern);
-                const searchLower = currentSearch.toLowerCase().trim();
-                const matchesSearch = !searchLower || 
-                    p.name.toLowerCase().includes(searchLower) ||
-                    p.laoTitle.toLowerCase().includes(searchLower) ||
-                    p.shortDesc.toLowerCase().includes(searchLower) ||
-                    p.bestFor.toLowerCase().includes(searchLower);
-                return matchesConcern && matchesSearch;
+            const filtered = shoesData.filter(shoe => {
+                const matchCat = activeCategory === 'all' || shoe.category === activeCategory;
+                const q = searchQuery.toLowerCase().trim();
+                const matchSearch = !q ||
+                    shoe.name.toLowerCase().includes(q) ||
+                    shoe.categoryLabel.toLowerCase().includes(q) ||
+                    shoe.shortDesc.toLowerCase().includes(q);
+                return matchCat && matchSearch;
             });
 
-            countLabel.textContent = `ກຳລັງສະແດງ ${filtered.length} ລາຍການ`;
+            countEl.textContent = `ສະແດງ ${filtered.length} ລາຍການ`;
 
             if (filtered.length === 0) {
                 grid.innerHTML = '';
@@ -765,60 +716,61 @@
             }
 
             emptyState.classList.add('hidden');
-            grid.innerHTML = filtered.map(product => `
+            grid.innerHTML = filtered.map(shoe => `
                 <div class="group bg-white rounded-3xl border border-slate-100 shadow-card hover:shadow-soft transition-all duration-300 flex flex-col overflow-hidden">
-                    <!-- Product Visual Header -->
-                    <div class="relative h-56 bg-gradient-to-br ${product.theme.bg} p-5 flex items-center justify-center overflow-hidden">
-                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full text-[11px] font-bold ${product.theme.badgeBg} shadow-xs">
-                            ${product.badge}
+                    <!-- Shoe Real Photo Area -->
+                    <div class="relative h-52 bg-gradient-to-br ${shoe.themeBg} overflow-hidden">
+                        ${renderShoeImage(shoe)}
+                        <div class="absolute inset-0 bg-gradient-to-t from-slate-900/20 via-transparent to-transparent pointer-events-none"></div>
+                        <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-full text-[11px] font-bold bg-shoe-dark/90 backdrop-blur-xs text-white shadow-xs z-10">
+                            ${shoe.badge}
                         </span>
-                        <span class="absolute top-4 right-4 px-2.5 py-1 rounded-full bg-white/90 text-slate-700 text-[11px] font-semibold shadow-xs">
-                            ${product.size}
+                        <span class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-xs text-slate-700 text-[10px] font-bold shadow-xs z-10">
+                            ${shoe.categoryLabel}
                         </span>
-                        ${generateBottleSVG(product)}
                     </div>
 
-                    <!-- Product Info Body -->
-                    <div class="p-6 flex-1 flex flex-col">
-                        <div class="flex items-center justify-between gap-2 mb-1.5">
-                            <span class="text-xs font-bold ${product.theme.accentText}">${product.laoTitle}</span>
-                            <div class="flex items-center gap-1 text-xs font-bold text-amber-500 shrink-0">
+                    <!-- Shoe Details -->
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between gap-2 mb-1">
+                            <span class="text-[11px] font-bold text-slate-400">ໄຊສ໌: EU ${shoe.sizes[0]} - ${shoe.sizes[shoe.sizes.length - 1]}</span>
+                            <div class="flex items-center gap-1 text-xs font-bold text-amber-500">
                                 <i class="fa-solid fa-star"></i>
-                                <span class="text-slate-700">${product.rating}</span>
-                                <span class="text-slate-400 font-normal">(${product.reviews})</span>
+                                <span class="text-slate-700">${shoe.comfortRating}</span>
                             </div>
                         </div>
 
-                        <h3 class="font-extrabold text-lg text-vaseline-navy leading-snug mb-2">
-                            ${product.name}
+                        <h3 class="font-extrabold text-base text-shoe-dark leading-snug mb-1.5 group-hover:text-shoe-coral transition-colors">
+                            ${shoe.name}
                         </h3>
 
-                        <p class="text-xs text-slate-600 leading-relaxed mb-4 flex-1">
-                            ${product.shortDesc}
+                        <p class="text-xs text-slate-500 leading-relaxed mb-4 flex-1">
+                            ${shoe.shortDesc}
                         </p>
 
-                        <!-- Key Ingredients Pills -->
-                        <div class="flex flex-wrap gap-1.5 mb-5">
-                            ${product.ingredients.slice(0, 2).map(ing => `
-                                <span class="text-[11px] px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 font-medium">
-                                    ${ing}
-                                </span>
-                            `).join('')}
+                        <!-- Color Swatches Preview -->
+                        <div class="flex items-center gap-2 mb-4">
+                            <span class="text-[11px] text-slate-400">ສີ:</span>
+                            <div class="flex items-center gap-1.5">
+                                ${shoe.colors.map(c => `
+                                    <span title="${c.name}" class="w-4 h-4 rounded-full border border-slate-300 shadow-2xs" style="background-color: ${c.hex};"></span>
+                                `).join('')}
+                            </div>
                         </div>
 
-                        <!-- Price & Action Buttons -->
-                        <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                        <!-- Price & Actions -->
+                        <div class="pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2">
                             <div>
-                                <p class="text-[11px] text-slate-400">ລາຄາແນະນຳ</p>
-                                <p class="text-lg font-extrabold text-vaseline-navy">${formatLAK(product.price)}</p>
+                                <p class="text-[10px] text-slate-400">ລາຄາ</p>
+                                <p class="text-base font-extrabold text-shoe-coral">${formatLAK(shoe.price)}</p>
                             </div>
-                            <div class="flex items-center gap-2">
-                                <button onclick="openProductModal('${product.id}')" class="px-3.5 py-2.5 rounded-xl border border-slate-200 hover:border-vaseline-navy text-vaseline-navy text-xs font-bold transition-colors cursor-pointer">
+                            <div class="flex items-center gap-1.5">
+                                <button onclick="openProductModal('${shoe.id}')" class="px-3 py-2 rounded-xl border border-slate-200 hover:border-shoe-dark text-shoe-dark text-xs font-bold transition-colors cursor-pointer">
                                     ເບິ່ງລາຍລະອຽດ
                                 </button>
-                                <button onclick="addToCart('${product.id}')" class="px-3.5 py-2.5 rounded-xl bg-vaseline-navy hover:bg-vaseline-blue text-white text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 cursor-pointer">
+                                <button onclick="quickAddToCart('${shoe.id}')" class="px-3 py-2 rounded-xl bg-shoe-dark hover:bg-shoe-coral text-white text-xs font-bold transition-all shadow-xs flex items-center gap-1 cursor-pointer" title="ເພີ່ມລົງກະຕ່າ">
                                     <i class="fa-solid fa-cart-plus"></i>
-                                    <span>ສົນໃຈສັ່ງຊື້</span>
+                                    <span class="hidden xl:inline">ເພີ່ມລົງກະຕ່າ</span>
                                 </button>
                             </div>
                         </div>
@@ -827,138 +779,111 @@
             `).join('');
         }
 
-        // Render Comparison Table
-        function renderComparisonTable() {
-            const tbody = document.getElementById('comparison-table-body');
-            tbody.innerHTML = products.map((p, index) => `
-                <tr class="${index % 2 === 0 ? 'bg-white' : 'bg-slate-50/60'} hover:bg-vaseline-lightBlue/40 transition-colors">
-                    <td class="py-4 px-6">
-                        <div class="font-bold text-vaseline-navy">${p.name}</div>
-                        <div class="text-xs ${p.theme.accentText} font-medium mt-0.5">${p.laoTitle}</div>
-                    </td>
-                    <td class="py-4 px-5 text-slate-700 text-xs leading-relaxed">${p.benefits[0]}</td>
-                    <td class="py-4 px-5">
-                        <span class="inline-block px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-medium">
-                            ${p.texture}
-                        </span>
-                    </td>
-                    <td class="py-4 px-5 text-slate-600 text-xs">${p.bestFor}</td>
-                    <td class="py-4 px-5 text-right">
-                        <div class="font-extrabold text-vaseline-navy">${formatLAK(p.price)}</div>
-                        <button onclick="addToCart('${p.id}')" class="mt-1 text-[11px] font-bold text-vaseline-rose hover:underline cursor-pointer">
-                            + ເພີ່ມໃສ່ລາຍການ
-                        </button>
-                    </td>
-                </tr>
-            `).join('');
-        }
+        // Category Filter Handler
+        function filterShoes(category) {
+            activeCategory = category;
 
-        // Skin Concern Filter Handler
-        function filterByConcern(concern) {
-            currentConcern = concern;
-            
-            // Update button active states
-            document.querySelectorAll('.concern-btn').forEach(btn => {
-                if (btn.dataset.concern === concern) {
-                    btn.classList.add('border-vaseline-navy', 'bg-vaseline-navy', 'text-white', 'shadow-sm');
-                    btn.classList.remove('border-slate-100', 'text-slate-800');
-                    btn.querySelectorAll('h3, p').forEach(el => el.classList.add('text-white'));
+            document.querySelectorAll('.cat-pill').forEach(pill => {
+                if (pill.dataset.cat === category) {
+                    pill.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                    pill.classList.add('bg-shoe-dark', 'text-white', 'shadow-sm');
                 } else {
-                    btn.classList.remove('border-vaseline-navy', 'bg-vaseline-navy', 'text-white', 'shadow-sm');
-                    btn.classList.add('border-slate-100', 'text-slate-800');
-                    const h3 = btn.querySelector('h3');
-                    const p = btn.querySelector('p');
-                    if (h3) { h3.classList.remove('text-white'); h3.classList.add('text-vaseline-navy'); }
-                    if (p) { p.classList.remove('text-white'); p.classList.add('text-slate-500'); }
+                    pill.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+                    pill.classList.remove('bg-shoe-dark', 'text-white', 'shadow-sm');
                 }
             });
 
-            // Show recommendation banner if specific concern is chosen
-            const banner = document.getElementById('recommendation-banner');
-            const recText = document.getElementById('recommendation-text');
-            const messages = {
-                'dry': 'ສຳລັບຜິວແຫ້ງຫຼາຍ: ແນະນຳສູດ Deep Restore (ສີເຫຼືອງ), Cocoa Radiant (ໂກໂກ້) ແລະ Gluta-Hya Overnight',
-                'dull': 'ສຳລັບຜິວໝອງຄ້ຳ: ແນະນຳສູດ Gluta-Hya Dewy Radiance (ສີບົວ) ແລະ UV Extra Brightening',
-                'dehydrated': 'ສຳລັບຜິວຂາດຄວາມຊຸ່ມຊື່ນ: ແນະນຳສູດ Aloe Soothe (ວ່ານຫາງຈระເຂ້) ແລະ Gluta-Hya Series',
-                'sun': 'ສຳລັບການປົກປ້ອງແສງແດດ: ແນະນຳສູດ UV Extra Brightening (ມີ Triple Sunscreens) ແລະ Aloe Soothe'
-            };
-
-            if (concern === 'all') {
-                banner.classList.add('hidden');
-            } else {
-                recText.textContent = messages[concern];
-                banner.classList.remove('hidden');
-            }
-
-            renderProducts();
+            renderShoesGrid();
         }
 
-        // Reset Filters
         function resetFilters() {
-            currentSearch = '';
-            document.getElementById('search-input').value = '';
-            document.getElementById('mobile-search-input').value = '';
-            filterByConcern('all');
+            searchQuery = '';
+            document.getElementById('desktop-search').value = '';
+            document.getElementById('mobile-search').value = '';
+            filterShoes('all');
         }
 
-        // Product Details Modal Functions
-        function openProductModal(productId) {
-            const product = products.find(p => p.id === productId);
-            if (!product) return;
+        // 6. Interactive Product Detail Modal (Choose Size & Color)
+        function openProductModal(shoeId) {
+            const shoe = shoesData.find(s => s.id === shoeId);
+            if (!shoe) return;
+
+            selectedModalSize = shoe.sizes[Math.floor(shoe.sizes.length / 2)];
+            selectedModalColor = shoe.colors[0].name;
 
             const modal = document.getElementById('product-modal');
-            const content = document.getElementById('modal-content');
+            const body = document.getElementById('modal-body');
 
-            content.innerHTML = `
+            body.innerHTML = `
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
-                    <div class="sm:col-span-5 h-64 rounded-2xl bg-gradient-to-br ${product.theme.bg} flex flex-col items-center justify-center p-4">
-                        ${generateBottleSVG(product, "w-36 h-44")}
-                        <span class="mt-2 text-xs font-bold text-slate-600">ຂະໜາດ ${product.size}</span>
+                    <div class="sm:col-span-5 h-60 rounded-3xl bg-gradient-to-br ${shoe.themeBg} relative overflow-hidden shadow-inner group">
+                        ${renderShoeImage(shoe, "w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500")}
+                        <span class="absolute bottom-3 left-3 px-3 py-1 rounded-full bg-white/95 backdrop-blur-xs text-[11px] font-bold text-slate-700 shadow-xs">${shoe.categoryLabel}</span>
                     </div>
-                    <div class="sm:col-span-7 space-y-4">
-                        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold ${product.theme.badgeBg}">
-                            ${product.laoTitle}
-                        </span>
-                        <h3 class="text-xl sm:text-2xl font-extrabold text-vaseline-navy leading-tight">
-                            ${product.name}
-                        </h3>
-                        <div class="flex items-center gap-3 text-sm">
-                            <span class="font-extrabold text-xl text-vaseline-rose">${formatLAK(product.price)}</span>
-                            <span class="text-slate-300">|</span>
-                            <span class="text-amber-500 font-bold"><i class="fa-solid fa-star"></i> ${product.rating} (${product.reviews} ຣີວິວ)</span>
+
+                    <div class="sm:col-span-7 space-y-3">
+                        <div class="flex items-center gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full bg-orange-100 text-shoe-coral text-xs font-bold">${shoe.badge}</span>
+                            <span class="text-xs font-bold text-amber-500"><i class="fa-solid fa-star"></i> ${shoe.comfortRating} (${shoe.reviews} ຣີວິວ)</span>
                         </div>
-                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                            ${product.fullDesc}
-                        </p>
+                        <h3 class="text-xl sm:text-2xl font-extrabold text-shoe-dark leading-tight">${shoe.name}</h3>
+                        <p class="text-2xl font-extrabold text-shoe-coral">${formatLAK(shoe.price)}</p>
+                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${shoe.fullDesc}</p>
                     </div>
                 </div>
 
-                <div class="mt-6 pt-6 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div class="bg-slate-50 p-4 rounded-2xl">
-                        <h4 class="font-bold text-xs uppercase tracking-wider text-vaseline-navy mb-2.5">
-                            <i class="fa-solid fa-flask text-vaseline-blue mr-1.5"></i> ສ່ວນປະສົມສຳຄັນ
-                        </h4>
-                        <ul class="space-y-1.5 text-xs text-slate-700">
-                            ${product.ingredients.map(i => `<li class="flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-vaseline-blue"></span>${i}</li>`).join('')}
-                        </ul>
-                    </div>
-                    <div class="bg-vaseline-pink/50 p-4 rounded-2xl">
-                        <h4 class="font-bold text-xs uppercase tracking-wider text-vaseline-navy mb-2.5">
-                            <i class="fa-solid fa-circle-check text-vaseline-rose mr-1.5"></i> ຄຸນປະໂຫຍດຫຼັກ
-                        </h4>
-                        <ul class="space-y-1.5 text-xs text-slate-700">
-                            ${product.benefits.map(b => `<li class="flex items-start gap-2"><i class="fa-solid fa-check text-vaseline-rose mt-0.5"></i><span>${b}</span></li>`).join('')}
-                        </ul>
+                <!-- Material Specs -->
+                <div class="mt-5 p-3.5 rounded-2xl bg-slate-50 border border-slate-100 text-xs text-slate-700 flex items-center gap-2.5">
+                    <i class="fa-solid fa-shield-halved text-shoe-indigo text-base"></i>
+                    <div>
+                        <span class="font-bold text-shoe-dark">ວັດສະດຸ:</span> ${shoe.material}
                     </div>
                 </div>
 
-                <div class="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-slate-100">
-                    <div class="text-xs text-slate-500">
-                        <span class="font-bold text-slate-700">ເໝາະສຳລັບ:</span> ${product.bestFor}
+                <!-- Color Selector -->
+                <div class="mt-5">
+                    <label class="block text-xs font-bold text-shoe-dark mb-2">
+                        ເລືອກສີເກີບ: <span id="selected-color-label" class="text-shoe-coral font-extrabold">${selectedModalColor}</span>
+                    </label>
+                    <div class="flex flex-wrap gap-2">
+                        ${shoe.colors.map((c, idx) => `
+                            <button type="button" onclick="selectModalColor('${c.name}', this)" 
+                                class="modal-color-btn px-3.5 py-2 rounded-xl border-2 text-xs font-bold flex items-center gap-2 transition-all cursor-pointer ${idx === 0 ? 'border-shoe-coral bg-orange-50/60 text-shoe-dark' : 'border-slate-200 bg-white text-slate-600'}">
+                                <span class="w-4 h-4 rounded-full border border-slate-300" style="background-color: ${c.hex};"></span>
+                                <span>${c.name}</span>
+                            </button>
+                        `).join('')}
                     </div>
-                    <button onclick="addToCart('${product.id}'); closeProductModal();" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-vaseline-navy hover:bg-vaseline-blue text-white font-bold text-sm transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer shrink-0">
+                </div>
+
+                <!-- EU Size Selector -->
+                <div class="mt-5">
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="text-xs font-bold text-shoe-dark">
+                            ເລືອກໄຊສ໌ເກີບ (EU): <span id="selected-size-label" class="text-shoe-coral font-extrabold">EU ${selectedModalSize}</span>
+                        </label>
+                        <a href="#size-guide" onclick="closeProductModal()" class="text-[11px] font-bold text-shoe-indigo hover:underline">
+                            <i class="fa-solid fa-ruler mr-1"></i> ເບິ່ງຕາຕະລາງທຽບໄຊສ໌
+                        </a>
+                    </div>
+                    <div class="grid grid-cols-4 sm:grid-cols-7 gap-2">
+                        ${shoe.sizes.map(sz => `
+                            <button type="button" onclick="selectModalSize(${sz}, this)" 
+                                class="modal-size-btn py-2.5 rounded-xl border-2 text-xs font-extrabold transition-all cursor-pointer ${sz === selectedModalSize ? 'border-shoe-dark bg-shoe-dark text-white' : 'border-slate-200 bg-white text-slate-700 hover:border-shoe-coral'}">
+                                ${sz}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <!-- Modal Action Button -->
+                <div class="mt-6 pt-5 border-t border-slate-100 flex justify-end gap-3">
+                    <button onclick="closeProductModal()" class="px-5 py-3 rounded-xl border border-slate-200 text-slate-600 text-xs font-bold hover:bg-slate-50 cursor-pointer">
+                        ປິດໜ້າຕ່າງ
+                    </button>
+                    <button onclick="addSelectedToCart('${shoe.id}')" class="px-6 py-3 rounded-xl bg-shoe-coral hover:bg-shoe-coralHover text-white text-xs sm:text-sm font-bold shadow-md flex items-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-cart-plus"></i>
-                        <span>ເພີ່ມໃສ່ລາຍການສົນໃຈ</span>
+                        <span>ເພີ່ມລົງກະຕ່າສັ່ງຊື້</span>
                     </button>
                 </div>
             `;
@@ -967,35 +892,83 @@
             modal.classList.add('flex');
         }
 
+        function selectModalColor(colorName, btnEl) {
+            selectedModalColor = colorName;
+            document.getElementById('selected-color-label').textContent = colorName;
+            document.querySelectorAll('.modal-color-btn').forEach(b => {
+                b.classList.remove('border-shoe-coral', 'bg-orange-50/60', 'text-shoe-dark');
+                b.classList.add('border-slate-200', 'bg-white', 'text-slate-600');
+            });
+            btnEl.classList.remove('border-slate-200', 'bg-white', 'text-slate-600');
+            btnEl.classList.add('border-shoe-coral', 'bg-orange-50/60', 'text-shoe-dark');
+        }
+
+        function selectModalSize(sizeNum, btnEl) {
+            selectedModalSize = sizeNum;
+            document.getElementById('selected-size-label').textContent = `EU ${sizeNum}`;
+            document.querySelectorAll('.modal-size-btn').forEach(b => {
+                b.classList.remove('border-shoe-dark', 'bg-shoe-dark', 'text-white');
+                b.classList.add('border-slate-200', 'bg-white', 'text-slate-700');
+            });
+            btnEl.classList.remove('border-slate-200', 'bg-white', 'text-slate-700');
+            btnEl.classList.add('border-shoe-dark', 'bg-shoe-dark', 'text-white');
+        }
+
         function closeProductModal() {
             const modal = document.getElementById('product-modal');
             modal.classList.add('hidden');
             modal.classList.remove('flex');
         }
 
-        // Shopping Cart / Inquiry Logic
-        function addToCart(productId) {
-            const product = products.find(p => p.id === productId);
-            if (!product) return;
+        // Add to Cart from Modal (with specific size & color)
+        function addSelectedToCart(shoeId) {
+            const shoe = shoesData.find(s => s.id === shoeId);
+            if (!shoe) return;
 
-            const existingItem = cart.find(item => item.id === productId);
-            if (existingItem) {
-                existingItem.qty += 1;
+            addItemToCartState(shoe, selectedModalSize, selectedModalColor);
+            closeProductModal();
+        }
+
+        // Quick Add to Cart from Card (defaults to first color & middle size)
+        function quickAddToCart(shoeId) {
+            const shoe = shoesData.find(s => s.id === shoeId);
+            if (!shoe) return;
+
+            const defaultSize = shoe.sizes[Math.floor(shoe.sizes.length / 2)];
+            const defaultColor = shoe.colors[0].name;
+            addItemToCartState(shoe, defaultSize, defaultColor);
+        }
+
+        function addItemToCartState(shoe, size, color) {
+            const cartKey = `${shoe.id}-${size}-${color}`;
+            const existing = cart.find(item => item.cartKey === cartKey);
+
+            if (existing) {
+                existing.qty += 1;
             } else {
-                cart.push({ ...product, qty: 1 });
+                cart.push({
+                    cartKey,
+                    id: shoe.id,
+                    name: shoe.name,
+                    price: shoe.price,
+                    size: size,
+                    color: color,
+                    shoeObj: shoe,
+                    qty: 1
+                });
             }
 
             updateCartUI();
-            showToast(`ເພີ່ມ "${product.name}" ລົງໃນລາຍການແລ້ວ!`);
+            showToast(`ເພີ່ມ "${shoe.name}" (ໄຊສ໌ ${size}) ລົງກະຕ່າແລ້ວ!`);
         }
 
-        function updateCartQty(productId, delta) {
-            const itemIndex = cart.findIndex(item => item.id === productId);
-            if (itemIndex === -1) return;
+        function updateCartQty(cartKey, delta) {
+            const idx = cart.findIndex(item => item.cartKey === cartKey);
+            if (idx === -1) return;
 
-            cart[itemIndex].qty += delta;
-            if (cart[itemIndex].qty <= 0) {
-                cart.splice(itemIndex, 1);
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) {
+                cart.splice(idx, 1);
             }
             updateCartUI();
         }
@@ -1003,122 +976,150 @@
         function updateCartUI() {
             const badge = document.getElementById('cart-badge');
             const container = document.getElementById('cart-items-container');
-            const totalPriceEl = document.getElementById('cart-total-price');
+            const totalEl = document.getElementById('cart-total-price');
 
             const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
-            const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
 
             badge.textContent = totalQty;
-            totalPriceEl.textContent = formatLAK(totalAmount);
+            totalEl.textContent = formatLAK(totalPrice);
 
             if (cart.length === 0) {
                 container.innerHTML = `
-                    <div class="text-center py-12 space-y-3">
+                    <div class="text-center py-14 space-y-3">
                         <div class="w-16 h-16 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto text-2xl">
-                            <i class="fa-solid fa-basket-shopping"></i>
+                            <i class="fa-solid fa-shoe-prints"></i>
                         </div>
-                        <p class="font-bold text-slate-700">ຍັງບໍ່ມີສິນຄ້າໃນລາຍການ</p>
-                        <p class="text-xs text-slate-400">ກົດປຸ່ມ "ສົນໃຈສັ່ງຊື້" ທີ່ສິນຄ້າທີ່ທ່ານຕ້ອງການ</p>
+                        <p class="font-bold text-shoe-dark">ກະຕ່າສິນຄ້າຍັງວ່າງຢູ່</p>
+                        <p class="text-xs text-slate-400">ເລືອກເກີບ ແລະ ໄຊສ໌ທີ່ທ່ານມັກແລ້ວກົດເພີ່ມລົງກະຕ່າ</p>
                     </div>
                 `;
                 return;
             }
 
             container.innerHTML = cart.map(item => `
-                <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
-                    <div class="w-14 h-16 rounded-xl bg-gradient-to-br ${item.theme.bg} flex items-center justify-center shrink-0">
-                        ${generateBottleSVG(item, "w-10 h-12")}
+                <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/70">
+                    <div class="w-16 h-16 rounded-xl bg-gradient-to-br ${item.shoeObj.themeBg} overflow-hidden shrink-0 border border-slate-200/60">
+                        ${renderShoeImage(item.shoeObj, "w-full h-full object-cover object-center")}
                     </div>
                     <div class="flex-1 min-w-0">
-                        <h4 class="font-bold text-xs text-vaseline-navy truncate">${item.name}</h4>
-                        <p class="text-[11px] text-slate-500 truncate">${item.laoTitle}</p>
-                        <p class="text-xs font-extrabold text-vaseline-rose mt-1">${formatLAK(item.price * item.qty)}</p>
+                        <h4 class="font-bold text-xs text-shoe-dark truncate">${item.name}</h4>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                            <span class="px-2 py-0.5 rounded-md bg-shoe-dark text-white text-[10px] font-bold">EU ${item.size}</span>
+                            <span class="text-[10px] text-slate-500 truncate">${item.color}</span>
+                        </div>
+                        <p class="text-xs font-extrabold text-shoe-coral mt-1">${formatLAK(item.price * item.qty)}</p>
                     </div>
                     <div class="flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl p-1">
-                        <button onclick="updateCartQty('${item.id}', -1)" class="w-6 h-6 rounded-lg hover:bg-slate-100 text-slate-600 text-xs font-bold cursor-pointer">-</button>
+                        <button onclick="updateCartQty('${item.cartKey}', -1)" class="w-6 h-6 rounded-lg hover:bg-slate-100 text-slate-600 text-xs font-bold cursor-pointer">-</button>
                         <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
-                        <button onclick="updateCartQty('${item.id}', 1)" class="w-6 h-6 rounded-lg hover:bg-slate-100 text-slate-600 text-xs font-bold cursor-pointer">+</button>
+                        <button onclick="updateCartQty('${item.cartKey}', 1)" class="w-6 h-6 rounded-lg hover:bg-slate-100 text-slate-600 text-xs font-bold cursor-pointer">+</button>
                     </div>
                 </div>
             `).join('');
         }
 
-        function toggleCartModal() {
-            const modal = document.getElementById('cart-modal');
-            if (modal.classList.contains('hidden')) {
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
+        function toggleCartDrawer() {
+            const drawer = document.getElementById('cart-drawer');
+            if (drawer.classList.contains('hidden')) {
+                drawer.classList.remove('hidden');
+                drawer.classList.add('flex');
                 updateCartUI();
             } else {
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
+                drawer.classList.add('hidden');
+                drawer.classList.remove('flex');
             }
         }
 
-        function getOrderText() {
-            if (cart.length === 0) return '';
-            const customer = document.getElementById('customer-name').value.trim() || 'ລູກຄ້າທົ່ວໄປ';
-            const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-            
-            let text = `ສະບາຍດີ ຮ້ານ Vaseline kik (ບ້ານຄຳແກ້ວ, ເມືອງຫີນບູນ, ແຂວງຄຳມ່ວນ - ໂທ: 020 54347207)\n`;
-            text += `ສົນໃຈສັ່ງຊື້ໂລຊັນ Vaseline kik:\n`;
+        // Foot Length Calculator Logic
+        function calculateShoeSize() {
+            const input = parseFloat(document.getElementById('foot-cm-input').value);
+            const resultBox = document.getElementById('size-calc-result');
+            const resultText = document.getElementById('size-calc-text');
+
+            if (isNaN(input) || input < 22 || input > 29.5) {
+                showToast('ກະລຸນາປ້ອນຄວາມຍາວຕີນລະຫວ່າງ 22.0 ຫາ 29.0 cm', 'warning');
+                return;
+            }
+
+            let recommendedEU = 36;
+            if (input <= 23.0) recommendedEU = 36;
+            else if (input <= 23.5) recommendedEU = 37;
+            else if (input <= 24.0) recommendedEU = 38;
+            else if (input <= 24.5) recommendedEU = 39;
+            else if (input <= 25.2) recommendedEU = 40;
+            else if (input <= 26.0) recommendedEU = 41;
+            else if (input <= 26.7) recommendedEU = 42;
+            else if (input <= 27.5) recommendedEU = 43;
+            else recommendedEU = 44;
+
+            resultText.textContent = `ຄວາມຍາວຕີນ ${input} cm ➔ ແນະນຳໄຊສ໌: EU ${recommendedEU}`;
+            resultBox.classList.remove('hidden');
+        }
+
+        // Order Summary & Clipboard Copy
+        function buildOrderSummary() {
+            const customer = document.getElementById('customer-contact').value.trim() || 'ລູກຄ້າທົ່ວໄປ';
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            let text = `ສະບາຍດີ ຮ້ານ Kik Shoes (ບ້ານຄຳແກ້ວ, ເມືອງຫີນບູນ, ແຂວງຄຳມ່ວນ - ໂທ: 020 54347207)\n`;
+            text += `ສົນໃຈສັ່ງຊື້ເກີບດັ່ງນີ້:\n`;
             text += `ຜູ້ສັ່ງຊື້: ${customer}\n`;
-            text += `------------------------\n`;
+            text += `----------------------------\n`;
             cart.forEach((item, idx) => {
-                text += `${idx + 1}. ${item.name} (${item.size}) x ${item.qty} = ${formatLAK(item.price * item.qty)}\n`;
+                text += `${idx + 1}. ${item.name} [ໄຊສ໌ EU ${item.size} / ສີ: ${item.color}] x ${item.qty} ຄູ່ = ${formatLAK(item.price * item.qty)}\n`;
             });
-            text += `------------------------\n`;
-            text += `ລວມທັງໝົດ: ${formatLAK(totalAmount)}`;
+            text += `----------------------------\n`;
+            text += `ລວມມູນຄ່າທັງໝົດ: ${formatLAK(totalPrice)}`;
             return text;
         }
 
-        // Copy Order to Clipboard (Uses execCommand for iFrame compatibility)
         function copyOrderSummary() {
             if (cart.length === 0) {
-                showToast('ກະລຸນາເລືອກສິນຄ້າກ່ອນກັອບປີ້ລາຍການ', 'warning');
+                showToast('ກະລຸນາເພີ່ມເກີບລົງກະຕ່າກ່ອນກັອບປີ້!', 'warning');
                 return;
             }
-            const text = getOrderText();
+            const text = buildOrderSummary();
             const textarea = document.createElement('textarea');
             textarea.value = text;
             document.body.appendChild(textarea);
             textarea.select();
             try {
                 document.execCommand('copy');
-                showToast('ກັອບປີ້ລາຍການສັ່ງຊື້ສຳເລັດ! ສາມາດສົ່ງໃຫ້ຮ້ານໄດ້ເລີຍ');
+                showToast('ກັອບປີ້ລາຍການສັ່ງຊື້ສຳເລັດ! ສາມາດສົ່ງໃຫ້ຮ້ານ Kik Shoes ໄດ້ເລີຍ');
             } catch (err) {
-                showToast('ບໍ່ສາມາດກັອບປີ້ໄດ້', 'warning');
+                showToast('ບໍ່ສາມາດກັອບປີ້ຂໍ້ຄວາມໄດ້', 'warning');
             }
             document.body.removeChild(textarea);
         }
 
-        function submitOrderInquiry() {
+        function confirmShoeOrder() {
             if (cart.length === 0) {
-                showToast('ກະລຸນາເລືອກສິນຄ້າຢ່າງໜ້ອຍ 1 ລາຍການ', 'warning');
+                showToast('ກະລຸນາເລືອກສິນຄ້າຢ່າງໜ້ອຍ 1 ຄູ່', 'warning');
                 return;
             }
-            const customer = document.getElementById('customer-name').value.trim();
+            const customer = document.getElementById('customer-contact').value.trim();
             if (!customer) {
                 showToast('ກະລຸນາປ້ອນຊື່ ແລະ ເບີໂທຕິດຕໍ່ຂອງທ່ານ', 'warning');
-                document.getElementById('customer-name').focus();
+                document.getElementById('customer-contact').focus();
                 return;
             }
-            
-            showToast(`ຂອບໃຈທ່ານ ${customer}! ທາງຮ້ານ Vaseline kik (ໂທ 020 54347207) ໄດ້ຮັບລາຍການສັ່ງຊື້ແລ້ວ.`);
+
+            showToast(`ຂອບໃຈທ່ານ ${customer}! ຮ້ານ Kik Shoes (ໂທ 020 54347207) ໄດ້ຮັບລາຍການສັ່ງຊື້ແລ້ວ.`);
             cart = [];
-            document.getElementById('customer-name').value = '';
+            document.getElementById('customer-contact').value = '';
             updateCartUI();
-            toggleCartModal();
+            toggleCartDrawer();
         }
 
-        // Custom Toast Notification System
+        // Custom Toast Notification (No alert())
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
-            const bgColor = type === 'success' ? 'bg-vaseline-navy' : 'bg-amber-600';
-            const icon = type === 'success' ? 'fa-circle-check text-emerald-400' : 'fa-circle-exclamation text-white';
+            const bgColor = type === 'success' ? 'bg-shoe-dark' : 'bg-amber-600';
+            const icon = type === 'success' ? 'fa-circle-check text-shoe-coral' : 'fa-circle-exclamation text-white';
 
-            toast.className = `${bgColor} text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs sm:text-sm font-medium transform transition-all duration-300 translate-y-4 opacity-0 pointer-events-auto max-w-sm`;
+            toast.className = `${bgColor} text-white px-4 py-3 rounded-2xl shadow-xl flex items-center gap-2.5 text-xs sm:text-sm font-semibold transform transition-all duration-300 translate-y-4 opacity-0 pointer-events-auto max-w-sm`;
             toast.innerHTML = `<i class="fa-solid ${icon}"></i><span>${message}</span>`;
 
             container.appendChild(toast);
@@ -1132,31 +1133,30 @@
             }, 3200);
         }
 
-        // Event Listeners for Search Inputs & Modal Backdrop Clicks
-        document.getElementById('search-input').addEventListener('input', (e) => {
-            currentSearch = e.target.value;
-            document.getElementById('mobile-search-input').value = currentSearch;
-            renderProducts();
+        // Search & Backdrop Listeners
+        document.getElementById('desktop-search').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            document.getElementById('mobile-search').value = searchQuery;
+            renderShoesGrid();
         });
 
-        document.getElementById('mobile-search-input').addEventListener('input', (e) => {
-            currentSearch = e.target.value;
-            document.getElementById('search-input').value = currentSearch;
-            renderProducts();
+        document.getElementById('mobile-search').addEventListener('input', (e) => {
+            searchQuery = e.target.value;
+            document.getElementById('desktop-search').value = searchQuery;
+            renderShoesGrid();
         });
 
         document.getElementById('product-modal').addEventListener('click', (e) => {
             if (e.target.id === 'product-modal') closeProductModal();
         });
 
-        document.getElementById('cart-modal').addEventListener('click', (e) => {
-            if (e.target.id === 'cart-modal') toggleCartModal();
+        document.getElementById('cart-drawer').addEventListener('click', (e) => {
+            if (e.target.id === 'cart-drawer') toggleCartDrawer();
         });
 
-        // Initial Render on Page Load
+        // Initial Render
         window.addEventListener('DOMContentLoaded', () => {
-            renderProducts();
-            renderComparisonTable();
+            renderShoesGrid();
             updateCartUI();
         });
     </script>
